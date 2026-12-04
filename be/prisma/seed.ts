@@ -4,7 +4,7 @@ import bcrypt from "bcryptjs";
 const prisma = new PrismaClient();
 
 async function main() {
-  console.log("🌱 Seeding MongoDB database...");
+  console.log("🌱 Seeding PostgreSQL database...");
 
   // 1. Clear existing data
   await prisma.transaction.deleteMany();
@@ -13,7 +13,7 @@ async function main() {
   await prisma.wallet.deleteMany();
   await prisma.user.deleteMany();
 
-  console.log("🗑️  Cleared existing collections");
+  console.log("🗑️  Cleared existing records");
 
   // 2. Create demo user
   const hashedPassword = await bcrypt.hash("123456", 10);
@@ -123,7 +123,7 @@ async function main() {
   });
 
   console.log("💸 Created 36 transactions");
-  console.log("✅ MongoDB database seeded successfully!");
+  console.log("✅ PostgreSQL database seeded successfully!");
 }
 
 main()

@@ -38,6 +38,8 @@ export default function BudgetForm({
   const {
     register,
     handleSubmit,
+    watch,
+    setValue,
     formState: { errors },
   } = useForm<FormData>({
     resolver: zodResolver(schema),
@@ -48,6 +50,13 @@ export default function BudgetForm({
       year: currentYear,
     },
   });
+
+  const selectedCatId = watch("categoryId");
+  React.useEffect(() => {
+    if (expenseCategories.length > 0 && !selectedCatId) {
+      setValue("categoryId", expenseCategories[0].id);
+    }
+  }, [expenseCategories, selectedCatId, setValue]);
 
   const onSubmit = async (data: FormData) => {
     try {

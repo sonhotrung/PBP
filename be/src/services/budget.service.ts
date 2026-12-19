@@ -87,19 +87,27 @@ export class BudgetService {
       const spent = transactions.reduce((s, t) => s + t.amount, 0);
       const remaining = budget.amount - spent;
       const percentage = budget.amount > 0 ? (spent / budget.amount) * 100 : 0;
+      const roundedPct = Math.round(percentage * 100) / 100;
+
+      let status: BudgetStatus["status"] = "OK";
+      if (percentage >= 100) status = "EXCEEDED";
+      else if (percentage >= 90) status = "DANGER";
+      else if (percentage >= 70) status = "WARNING";
 
       statuses.push({
-        id: budget.id,
+        budgetId: budget.id,
         amount: budget.amount,
+        budgetAmount: budget.amount,
+        spentAmount: spent,
+        remainingAmount: remaining,
         month: budget.month,
         year: budget.year,
         categoryId: budget.categoryId,
         categoryName: budget.category.name,
         categoryColor: budget.category.color,
         categoryIcon: budget.category.icon,
-        spent,
-        remaining,
-        percentage: Math.round(percentage * 100) / 100,
+        percentage: roundedPct,
+        status,
         isOverBudget: spent > budget.amount,
       });
     }
@@ -115,7 +123,8 @@ export class BudgetService {
     const daysInMonth = new Date(year, month, 0).getDate();
 
     const isCurrentMonth = now.getFullYear() === year && now.getMonth() + 1 === month;
-    const daysPassed = isCurrentMonth ? Math.max(1, now.getDate()) : daysInMonth;
+    const isFutureMonth = year > now.getFullYear() || (year === now.getFullYear() && month > now.getMonth() + 1);
+    const daysPassed = isCurrentMonth ? Math.max(1, now.getDate()) : isFutureMonth ? 1 : daysInMonth;
     const daysRemaining = Math.max(0, daysInMonth - daysPassed);
 
     const where: Record<string, unknown> = {
@@ -134,12 +143,14 @@ export class BudgetService {
     const projectedSpending = dailyAverage * daysInMonth;
 
     return {
-      currentSpending,
-      projectedSpending: Math.round(projectedSpending),
-      daysInMonth,
-      daysPassed,
+      currentSpent: currentSpending,
+      projectedTotal: Math.round(projectedSpending),
+      avgPerDay: Math.round(dailyAverage),
+      daysElapsed: daysPassed,
+      totalDays: daysInMonth,
       daysRemaining,
-      dailyAverage: Math.round(dailyAverage),
+      month,
+      year,
     };
   }
 }

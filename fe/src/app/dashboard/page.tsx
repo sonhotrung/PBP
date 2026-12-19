@@ -2,6 +2,7 @@
 
 import React, { useState, useEffect } from "react";
 import { api } from "@/lib/api";
+import { toLocalDateKey } from "@/lib/utils";
 import {
   Wallet,
   MonthlyStats,
@@ -45,7 +46,7 @@ export default function DashboardPage() {
   const [transactions, setTransactions] = useState<Transaction[]>([]);
   const [categories, setCategories] = useState<Category[]>([]);
 
-  const [selectedMonth, setSelectedMonth] = useState<number>(11);
+  const [selectedMonth, setSelectedMonth] = useState<number>(12);
   const [selectedYear, setSelectedYear] = useState<number>(2026);
   const [todaySpent, setTodaySpent] = useState<number>(0);
 
@@ -86,11 +87,10 @@ export default function DashboardPage() {
       setTransactions(txsRes);
       setCategories(catsRes);
 
-      // Tính chi tiêu hôm nay an toàn trong client effect
-      const now = new Date();
-      const todayStr = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, "0")}-${String(now.getDate()).padStart(2, "0")}`;
+      // Tính chi tiêu hôm nay theo ngày local an toàn trong client effect
+      const todayKey = toLocalDateKey(new Date());
       const spent = txsRes
-        .filter((t: Transaction) => t.type === "EXPENSE" && t.date.startsWith(todayStr))
+        .filter((t: Transaction) => t.type === "EXPENSE" && toLocalDateKey(t.date) === todayKey)
         .reduce((sum: number, t: Transaction) => sum + t.amount, 0);
       setTodaySpent(spent);
     } catch (err: any) {
@@ -103,6 +103,20 @@ export default function DashboardPage() {
   useEffect(() => {
     loadData();
   }, [selectedMonth, selectedYear]);
+
+  const handleTransactionSaved = (dateStr?: string) => {
+    if (dateStr) {
+      const d = new Date(dateStr);
+      const savedMonth = d.getMonth() + 1;
+      const savedYear = d.getFullYear();
+      if (savedMonth !== selectedMonth || savedYear !== selectedYear) {
+        setSelectedMonth(savedMonth);
+        setSelectedYear(savedYear);
+        return;
+      }
+    }
+    loadData();
+  };
 
   const handleDeleteTransaction = async (id: string) => {
     if (!confirm("Bạn có chắc chắn muốn xóa giao dịch này?")) return;
@@ -245,7 +259,7 @@ export default function DashboardPage() {
               <QuickExpenseBar
                 wallets={wallets}
                 categories={categories}
-                onSuccess={loadData}
+                onSuccess={handleTransactionSaved}
                 onOpenFullModal={() => setIsAddModalOpen(true)}
               />
 
@@ -300,9 +314,9 @@ export default function DashboardPage() {
         <TransactionForm
           wallets={wallets}
           categories={categories}
-          onSuccess={() => {
+          onSuccess={(dateStr) => {
             setIsAddModalOpen(false);
-            loadData();
+            handleTransactionSaved(dateStr);
           }}
         />
       </Modal>
@@ -315,9 +329,9 @@ export default function DashboardPage() {
       >
         <TransferModal
           wallets={wallets}
-          onSuccess={() => {
+          onSuccess={(dateStr) => {
             setIsTransferModalOpen(false);
-            loadData();
+            handleTransactionSaved(dateStr);
           }}
         />
       </Modal>

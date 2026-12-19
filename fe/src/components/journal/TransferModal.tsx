@@ -26,7 +26,7 @@ type TransferFormData = z.infer<typeof transferSchema>;
 
 interface TransferModalProps {
   wallets: Wallet[];
-  onSuccess: () => void;
+  onSuccess: (dateStr?: string) => void;
 }
 
 export default function TransferModal({ wallets, onSuccess }: TransferModalProps) {
@@ -36,6 +36,7 @@ export default function TransferModal({ wallets, onSuccess }: TransferModalProps
   const {
     register,
     handleSubmit,
+    watch,
     setValue,
     formState: { errors },
   } = useForm<TransferFormData>({
@@ -50,21 +51,37 @@ export default function TransferModal({ wallets, onSuccess }: TransferModalProps
   });
 
   React.useEffect(() => {
-    setValue("date", new Date().toISOString().split("T")[0]);
+    const now = new Date();
+    const localDate = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, "0")}-${String(
+      now.getDate()
+    ).padStart(2, "0")}`;
+    setValue("date", localDate);
   }, [setValue]);
+
+  const fromId = watch("fromWalletId");
+  const toId = watch("toWalletId");
+  React.useEffect(() => {
+    if (wallets.length > 0 && !fromId) {
+      setValue("fromWalletId", wallets[0].id);
+    }
+    if (wallets.length > 1 && !toId) {
+      setValue("toWalletId", wallets[1].id);
+    }
+  }, [wallets, fromId, toId, setValue]);
 
   const onSubmit = async (data: TransferFormData) => {
     try {
       setLoading(true);
       setError(null);
+      const isoDate = data.date ? new Date(`${data.date}T12:00:00`).toISOString() : new Date().toISOString();
       await api.transferMoney({
         amount: data.amount,
         fromWalletId: data.fromWalletId,
         toWalletId: data.toWalletId,
         description: data.description,
-        date: data.date,
+        date: isoDate,
       });
-      onSuccess();
+      onSuccess(isoDate);
     } catch (err: any) {
       setError(err.message || "Lỗi khi thực hiện chuyển tiền");
     } finally {

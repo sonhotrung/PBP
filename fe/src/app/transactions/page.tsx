@@ -23,7 +23,7 @@ export default function TransactionsPage() {
   const [wallets, setWallets] = useState<Wallet[]>([]);
   const [categories, setCategories] = useState<Category[]>([]);
 
-  const [selectedMonth, setSelectedMonth] = useState<number>(11);
+  const [selectedMonth, setSelectedMonth] = useState<number>(12);
   const [selectedYear, setSelectedYear] = useState<number>(2026);
   const [selectedType, setSelectedType] = useState<string>("");
   const [searchQuery, setSearchQuery] = useState<string>("");
@@ -189,8 +189,18 @@ export default function TransactionsPage() {
         <TransactionForm
           wallets={wallets}
           categories={categories}
-          onSuccess={() => {
+          onSuccess={(dateStr) => {
             setIsAddModalOpen(false);
+            if (dateStr) {
+              const d = new Date(dateStr);
+              const m = d.getMonth() + 1;
+              const y = d.getFullYear();
+              if (m !== selectedMonth || y !== selectedYear) {
+                setSelectedMonth(m);
+                setSelectedYear(y);
+                return;
+              }
+            }
             loadData();
           }}
         />

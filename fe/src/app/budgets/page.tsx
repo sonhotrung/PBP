@@ -17,7 +17,7 @@ export default function BudgetsPage() {
   const [categories, setCategories] = useState<Category[]>([]);
   const [forecast, setForecast] = useState<SpendingForecast | null>(null);
 
-  const [month, setMonth] = useState(11);
+  const [month, setMonth] = useState(12);
   const [year, setYear] = useState(2026);
   const [isModalOpen, setIsModalOpen] = useState(false);
 

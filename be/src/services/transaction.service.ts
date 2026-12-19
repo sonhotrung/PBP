@@ -62,11 +62,11 @@ export class TransactionService {
       data: {
         amount: data.amount,
         type: data.type as TransactionType,
-        description: data.description,
+        description: data.description || null,
         date: data.date ? new Date(data.date) : new Date(),
         walletId: data.walletId,
-        toWalletId: data.toWalletId ?? null,
-        categoryId: data.categoryId ?? null,
+        toWalletId: data.toWalletId || null,
+        categoryId: data.categoryId || null,
         userId: effectiveUserId,
       },
       include: transactionInclude,
@@ -86,16 +86,21 @@ export class TransactionService {
     if (!data.toWalletId) throw new Error("toWalletId is required for transfers");
     const effectiveUserId = await getEffectiveUserId(userId);
 
+    const transferCategory =
+      data.categoryId ||
+      (await prisma.category.findFirst({ where: { type: "TRANSFER" }, select: { id: true } }))?.id ||
+      null;
+
     const [transaction] = await prisma.$transaction([
       prisma.transaction.create({
         data: {
           amount: data.amount,
           type: "TRANSFER",
-          description: data.description,
+          description: data.description || "Chuyển tiền nội bộ",
           date: data.date ? new Date(data.date) : new Date(),
           walletId: data.walletId,
           toWalletId: data.toWalletId,
-          categoryId: data.categoryId ?? null,
+          categoryId: transferCategory,
           userId: effectiveUserId,
         },
       }),
@@ -145,6 +150,8 @@ export class TransactionService {
       totalIncome,
       totalExpense,
       netBalance: totalIncome - totalExpense,
+      month,
+      year,
       transactionCount: transactions.length,
     };
   }
@@ -166,12 +173,15 @@ export class TransactionService {
       include: { category: { select: { id: true, name: true, color: true, icon: true } } },
     });
 
+    const grandTotal = transactions.reduce((sum, tx) => sum + tx.amount, 0);
     const map = new Map<string, CategorySpending>();
     for (const tx of transactions) {
       if (!tx.categoryId || !tx.category) continue;
       const existing = map.get(tx.categoryId);
       if (existing) {
         existing.total += tx.amount;
+        existing.count += 1;
+        existing.percentage = grandTotal > 0 ? Math.round((existing.total / grandTotal) * 10000) / 100 : 0;
       } else {
         map.set(tx.categoryId, {
           categoryId: tx.categoryId,
@@ -179,6 +189,8 @@ export class TransactionService {
           categoryColor: tx.category.color,
           categoryIcon: tx.category.icon,
           total: tx.amount,
+          count: 1,
+          percentage: grandTotal > 0 ? Math.round((tx.amount / grandTotal) * 10000) / 100 : 0,
         });
       }
     }

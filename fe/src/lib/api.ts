@@ -128,8 +128,22 @@ export const api = {
     request<void>(`/api/budgets/${id}`, { method: "DELETE" }),
 
   // Export
-  exportCSV: (month?: number, year?: number) => {
+  exportCSV: async (month?: number, year?: number) => {
     const qs = month ? `?month=${month}&year=${year}` : "";
-    window.open(`${API_BASE}/api/export/csv${qs}`, "_blank");
+    const res = await fetch(`${API_BASE}/api/export/csv${qs}`, {
+      headers: { ...getAuthHeader() },
+    });
+    if (!res.ok) {
+      throw new Error("Không thể xuất tệp CSV");
+    }
+    const blob = await res.blob();
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = month && year ? `transactions_${year}_${String(month).padStart(2, "0")}.csv` : "transactions.csv";
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    URL.revokeObjectURL(url);
   },
 };

@@ -75,6 +75,14 @@ router.get("/:id", requireAuth, async (req: AuthenticatedRequest, res: Response,
   }
 });
 
+const TransferSchema = z.object({
+  amount: z.number().positive(),
+  fromWalletId: z.string().min(1),
+  toWalletId: z.string().min(1),
+  description: z.string().optional(),
+  date: z.string().optional(),
+});
+
 // POST /api/transactions
 router.post("/", requireAuth, async (req: AuthenticatedRequest, res: Response, next: NextFunction) => {
   try {
@@ -87,6 +95,35 @@ router.post("/", requireAuth, async (req: AuthenticatedRequest, res: Response, n
     }
     res.status(201).json({ success: true, data: transaction });
   } catch (err) {
+    if (err instanceof z.ZodError) {
+      res.status(400).json({ success: false, error: err.errors[0]?.message || "Dữ liệu không hợp lệ" });
+      return;
+    }
+    next(err);
+  }
+});
+
+// POST /api/transactions/transfer
+router.post("/transfer", requireAuth, async (req: AuthenticatedRequest, res: Response, next: NextFunction) => {
+  try {
+    const data = TransferSchema.parse(req.body);
+    const transaction = await TransactionService.transfer(
+      {
+        amount: data.amount,
+        type: "TRANSFER",
+        walletId: data.fromWalletId,
+        toWalletId: data.toWalletId,
+        description: data.description,
+        date: data.date,
+      },
+      req.userId
+    );
+    res.status(201).json({ success: true, data: transaction });
+  } catch (err) {
+    if (err instanceof z.ZodError) {
+      res.status(400).json({ success: false, error: err.errors[0]?.message || "Dữ liệu chuyển ví không hợp lệ" });
+      return;
+    }
     next(err);
   }
 });

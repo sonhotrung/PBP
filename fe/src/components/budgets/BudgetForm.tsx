@@ -104,7 +104,7 @@ export default function BudgetForm({
       {/* Số tiền ngân sách */}
       <div>
         <label className="text-xs font-semibold text-slate-600 block mb-1.5">
-          Hạn mức ngân sách (VND)
+          Hạn mức tối đa mỗi tháng (VNĐ)
         </label>
         <input
           type="number"
@@ -148,7 +148,7 @@ export default function BudgetForm({
 
       <div className="pt-2">
         <Button type="submit" disabled={loading} className="w-full py-2.5 font-semibold">
-          {loading ? "Đang lưu..." : "Thiết lập ngân sách"}
+          {loading ? "Đang lưu..." : "Lưu hạn mức"}
         </Button>
       </div>
     </form>

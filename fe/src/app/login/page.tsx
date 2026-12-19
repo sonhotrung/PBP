@@ -96,7 +96,7 @@ export default function LoginPage() {
             PBP <span className="text-[#15803D]">Journal</span>
           </h1>
           <p className="text-xs text-[#78716C] mt-1 font-medium">
-            Sổ cái tài chính cá nhân & nhật ký chi tiêu thông minh
+            Quản lý tiền vào, tiền ra &amp; chi tiêu hằng ngày
           </p>
         </div>
 
@@ -204,17 +204,17 @@ export default function LoginPage() {
               <span>Đang xử lý...</span>
             ) : (
               <>
-                <span>{isLogin ? "Đăng nhập vào sổ nhật ký" : "Hoàn tất đăng ký"}</span>
+                <span>{isLogin ? "Đăng nhập" : "Tạo tài khoản"}</span>
                 <ArrowRight className="w-4 h-4" />
               </>
             )}
           </button>
         </form>
 
-        {/* Nút bấm điền thử nhanh tài khoản Demo MongoDB */}
+        {/* Nút bấm điền thử nhanh tài khoản Demo */}
         <div className="mt-6 pt-5 border-t border-[#F4F1EA] text-center">
           <p className="text-[11px] text-[#A8A29E] mb-2 font-medium">
-            Muốn xem thử dữ liệu 36 giao dịch mẫu đã nạp trong MongoDB?
+            Bạn muốn trải nghiệm thử với bộ dữ liệu mẫu có sẵn?
           </p>
           <button
             type="button"

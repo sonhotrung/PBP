@@ -67,6 +67,10 @@ export default function TransactionForm({
 
   const selectedType = watch("type");
 
+  React.useEffect(() => {
+    setValue("categoryId", "");
+  }, [selectedType, setValue]);
+
   const filteredCategories = categories.filter((c) => c.type === selectedType);
 
   const onSubmit = async (data: FormData) => {
@@ -105,7 +109,7 @@ export default function TransactionForm({
 
       onSuccess(isoDate);
     } catch (err: any) {
-      setError(err.message || "Đã xảy ra lỗi khi tạo giao dịch");
+      setError(err.message || "Không thể lưu khoản vừa nhập, vui lòng thử lại");
     } finally {
       setLoading(false);
     }
@@ -122,13 +126,13 @@ export default function TransactionForm({
       {/* Chọn loại giao dịch */}
       <div>
         <label className="text-xs font-semibold text-slate-600 block mb-1.5">
-          Loại giao dịch
+          Loại khoản tiền
         </label>
         <div className="grid grid-cols-3 gap-2">
           {[
-            { id: "EXPENSE", label: "Chi tiêu", color: "peer-checked:bg-rose-500" },
-            { id: "INCOME", label: "Thu nhập", color: "peer-checked:bg-emerald-500" },
-            { id: "TRANSFER", label: "Chuyển tiền", color: "peer-checked:bg-blue-500" },
+            { id: "EXPENSE", label: "Tiền ra", color: "peer-checked:bg-rose-600" },
+            { id: "INCOME", label: "Tiền vào", color: "peer-checked:bg-[#15803D]" },
+            { id: "TRANSFER", label: "Chuyển ví", color: "peer-checked:bg-blue-600" },
           ].map((item) => (
             <label key={item.id} className="relative cursor-pointer">
               <input
@@ -150,13 +154,13 @@ export default function TransactionForm({
       {/* Số tiền */}
       <div>
         <label className="text-xs font-semibold text-slate-600 block mb-1.5">
-          Số tiền (VND)
+          Số tiền (VNĐ)
         </label>
         <input
           type="number"
           step="1000"
           {...register("amount", { valueAsNumber: true })}
-          className="w-full px-4 py-2.5 rounded-xl border border-slate-200 text-slate-900 font-semibold focus:outline-none focus:ring-2 focus:ring-blue-500 text-base"
+          className="w-full px-4 py-2.5 rounded-xl border border-slate-200 text-slate-900 font-semibold focus:outline-none focus:ring-2 focus:ring-emerald-600 text-base"
           placeholder="50,000"
         />
         {errors.amount && (
@@ -169,36 +173,46 @@ export default function TransactionForm({
       {/* Ghi chú mô tả */}
       <div>
         <label className="text-xs font-semibold text-slate-600 block mb-1.5">
-          Ghi chú / Mô tả
+          Ghi chú
         </label>
         <input
           type="text"
           {...register("description")}
-          className="w-full px-4 py-2.5 rounded-xl border border-slate-200 text-slate-900 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500"
-          placeholder="Ăn trưa, Đổ xăng, Mua đồ..."
+          className="w-full px-4 py-2.5 rounded-xl border border-slate-200 text-slate-900 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-600"
+          placeholder={
+            selectedType === "INCOME"
+              ? "Ví dụ: Lương tháng, Thưởng dự án..."
+              : selectedType === "TRANSFER"
+              ? "Ví dụ: Rút tiền mặt, Nạp vào tài khoản..."
+              : "Ví dụ: Ăn trưa, Đổ xăng, Mua sắm..."
+          }
         />
       </div>
 
-      {/* Ngày giao dịch */}
+      {/* Ngày thực hiện */}
       <div>
         <label className="text-xs font-semibold text-slate-600 block mb-1.5">
-          Ngày giao dịch
+          Ngày thực hiện
         </label>
         <input
           type="date"
           {...register("date")}
-          className="w-full px-4 py-2.5 rounded-xl border border-slate-200 text-slate-900 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500"
+          className="w-full px-4 py-2.5 rounded-xl border border-slate-200 text-slate-900 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-600"
         />
       </div>
 
       {/* Ví tiền nguồn */}
       <div>
         <label className="text-xs font-semibold text-slate-600 block mb-1.5">
-          {selectedType === "TRANSFER" ? "Từ ví nguồn" : "Ví thanh toán"}
+          {selectedType === "TRANSFER"
+            ? "Chuyển từ ví"
+            : selectedType === "INCOME"
+            ? "Nhận vào ví"
+            : "Chi từ ví"}
         </label>
         <select
           {...register("walletId")}
-          className="w-full px-4 py-2.5 rounded-xl border border-slate-200 text-slate-900 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500 bg-white"
+          className="w-full px-4 py-2.5 rounded-xl border border-slate-200 text-slate-900 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-600 bg-white"
         >
           {wallets.map((w) => (
             <option key={w.id} value={w.id}>
@@ -212,11 +226,11 @@ export default function TransactionForm({
       {selectedType === "TRANSFER" ? (
         <div>
           <label className="text-xs font-semibold text-slate-600 block mb-1.5">
-            Đến ví nhận tiền
+            Sang ví nhận
           </label>
           <select
             {...register("toWalletId")}
-            className="w-full px-4 py-2.5 rounded-xl border border-slate-200 text-slate-900 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500 bg-white"
+            className="w-full px-4 py-2.5 rounded-xl border border-slate-200 text-slate-900 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-600 bg-white"
           >
             <option value="">-- Chọn ví nhận --</option>
             {wallets.map((w) => (
@@ -227,14 +241,14 @@ export default function TransactionForm({
           </select>
         </div>
       ) : (
-        /* Nếu là Thu/Chi: Chọn Danh mục */
+        /* Nếu là Tiền vào / Tiền ra: Chọn Danh mục */
         <div>
           <label className="text-xs font-semibold text-slate-600 block mb-1.5">
-            Danh mục
+            Danh mục {selectedType === "INCOME" ? "tiền vào" : "tiền ra"}
           </label>
           <select
             {...register("categoryId")}
-            className="w-full px-4 py-2.5 rounded-xl border border-slate-200 text-slate-900 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500 bg-white"
+            className="w-full px-4 py-2.5 rounded-xl border border-slate-200 text-slate-900 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-600 bg-white"
           >
             <option value="">-- Chọn danh mục --</option>
             {filteredCategories.map((c) => (
@@ -248,7 +262,13 @@ export default function TransactionForm({
 
       <div className="pt-2">
         <Button type="submit" disabled={loading} className="w-full py-2.5 font-semibold">
-          {loading ? "Đang xử lý..." : "Lưu giao dịch"}
+          {loading
+            ? "Đang lưu..."
+            : selectedType === "INCOME"
+            ? "Lưu khoản tiền vào"
+            : selectedType === "TRANSFER"
+            ? "Xác nhận chuyển ví"
+            : "Lưu khoản tiền ra"}
         </Button>
       </div>
     </form>

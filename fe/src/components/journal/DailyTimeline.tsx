@@ -105,13 +105,13 @@ export default function DailyTimeline({
 
   if (!transactions || transactions.length === 0) {
     return (
-      <div className="bg-white rounded-3xl p-12 text-center border border-dashed border-slate-200">
+      <div className="bg-white rounded-3xl p-10 sm:p-12 text-center border border-dashed border-slate-200">
         <div className="w-12 h-12 rounded-2xl bg-slate-100 flex items-center justify-center text-slate-400 mx-auto mb-3">
           <Calendar className="w-6 h-6" />
         </div>
-        <h4 className="text-sm font-semibold text-slate-700">Chưa có mục nhật ký nào</h4>
+        <h4 className="text-sm font-semibold text-slate-700">Chưa có khoản thu chi nào</h4>
         <p className="text-xs text-slate-400 mt-1">
-          Hãy nhập nhanh một khoản thu hoặc chi để bắt đầu trang nhật ký hôm nay!
+          Hãy ghi khoản tiền vào hoặc tiền ra đầu tiên để bắt đầu theo dõi nhé!
         </p>
       </div>
     );
@@ -129,19 +129,19 @@ export default function DailyTimeline({
                 {group.label}
               </h3>
               <span className="text-[11px] text-[#78716C] font-semibold">
-                ({group.items.length} giao dịch)
+                ({group.items.length} khoản)
               </span>
             </div>
 
             <div className="flex items-center flex-wrap gap-x-3 gap-y-1 text-xs font-bold">
               {group.totalExpense > 0 && (
                 <span className="text-[#57534E] font-medium">
-                  Chi: <span className="text-rose-600 font-bold">-{formatCurrency(group.totalExpense)}</span>
+                  Tiền ra: <span className="text-rose-600 font-bold">-{formatCurrency(group.totalExpense)}</span>
                 </span>
               )}
               {group.totalIncome > 0 && (
                 <span className="text-[#57534E] font-medium">
-                  Thu: <span className="text-[#15803D] font-bold">+{formatCurrency(group.totalIncome)}</span>
+                  Tiền vào: <span className="text-[#15803D] font-bold">+{formatCurrency(group.totalIncome)}</span>
                 </span>
               )}
             </div>
@@ -177,7 +177,7 @@ export default function DailyTimeline({
                     <div className="min-w-0">
                       <div className="flex items-center gap-2">
                         <span className="text-xs sm:text-sm font-bold text-[#1C1917] truncate">
-                          {tx.description || tx.category?.name || "Giao dịch không tên"}
+                          {tx.description || tx.category?.name || "Khoản thu chi"}
                         </span>
                         <span className="hidden xs:inline-flex text-[11px] text-[#A8A29E] items-center gap-1 shrink-0">
                           <Clock className="w-3 h-3" /> {timeStr}

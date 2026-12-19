@@ -58,12 +58,12 @@ export default function TransactionsPage() {
   }, [selectedMonth, selectedYear, selectedType]);
 
   const handleDelete = async (id: string) => {
-    if (!confirm("Bạn có chắc chắn muốn xóa mục giao dịch này?")) return;
+    if (!confirm("Bạn có chắc muốn xóa khoản này không?")) return;
     try {
       await api.deleteTransaction(id);
       loadData();
     } catch (err: any) {
-      alert(err.message || "Không thể xóa giao dịch");
+      alert(err.message || "Không thể xóa khoản này");
     }
   };
 
@@ -86,10 +86,10 @@ export default function TransactionsPage() {
         <div className="space-y-1">
           <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-slate-400">
             <ReceiptText className="w-4 h-4 text-slate-500" />
-            <span>Sổ cái chi tiết</span>
+            <span>Theo dõi chi tiết</span>
           </div>
           <h1 className="text-2xl font-black text-slate-900 tracking-tight">
-            Lịch sử giao dịch
+            Lịch sử tiền vào & tiền ra
           </h1>
         </div>
 
@@ -107,7 +107,7 @@ export default function TransactionsPage() {
             className="flex items-center gap-1.5 px-4 py-2 rounded-xl bg-[#15803D] hover:bg-[#166534] text-white text-xs font-bold shadow-xs shadow-emerald-800/15 transition-all"
           >
             <PlusCircle className="w-4 h-4 text-emerald-200" />
-            <span>Thêm mục</span>
+            <span>Ghi thu / chi</span>
           </button>
         </div>
       </div>
@@ -136,8 +136,8 @@ export default function TransactionsPage() {
           <div className="flex flex-wrap items-center p-0.5 bg-[#F4F1EA] rounded-xl border border-[#E8E3D9]">
             {[
               { id: "", label: "Tất cả" },
-              { id: "EXPENSE", label: "Chi tiêu" },
-              { id: "INCOME", label: "Thu nhập" },
+              { id: "EXPENSE", label: "Tiền ra" },
+              { id: "INCOME", label: "Tiền vào" },
               { id: "TRANSFER", label: "Chuyển ví" },
             ].map((t) => (
               <button
@@ -160,7 +160,7 @@ export default function TransactionsPage() {
           <Search className="w-3.5 h-3.5 absolute left-3 top-1/2 -translate-y-1/2 text-[#A8A29E]" />
           <input
             type="text"
-            placeholder="Tìm theo mô tả, danh mục..."
+            placeholder="Tìm ghi chú, danh mục, ví..."
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
             className="w-full text-xs pl-8 pr-3 py-1.5 rounded-xl bg-[#F7F5F0] border border-[#E8E3D9] text-[#1C1917] focus:outline-none focus:ring-2 focus:ring-[#15803D]/20 focus:border-[#15803D]"
@@ -184,7 +184,7 @@ export default function TransactionsPage() {
       <Modal
         isOpen={isAddModalOpen}
         onClose={() => setIsAddModalOpen(false)}
-        title="Ghi chép giao dịch mới"
+        title="Ghi khoản tiền vào / tiền ra"
       >
         <TransactionForm
           wallets={wallets}

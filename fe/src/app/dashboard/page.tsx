@@ -135,10 +135,10 @@ export default function DashboardPage() {
         <div className="space-y-1">
           <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-slate-400">
             <BookOpen className="w-4 h-4 text-slate-500" />
-            <span>Nhật ký tài chính thường nhật</span>
+            <span>Ghi chép tài chính hằng ngày</span>
           </div>
           <h1 className="text-2xl font-black text-slate-900 tracking-tight">
-            Dòng tiền & Chi tiêu
+            Thu chi & Số dư
           </h1>
         </div>
 
@@ -164,7 +164,7 @@ export default function DashboardPage() {
           <button
             onClick={loadData}
             className="p-2 rounded-xl bg-white border border-[#E8E3D9] text-[#78716C] hover:text-[#1C1917] hover:bg-[#F4F1EA] shadow-2xs transition-colors"
-            title="Làm mới"
+            title="Làm mới dữ liệu"
           >
             <RefreshCw className="w-4 h-4" />
           </button>
@@ -182,7 +182,7 @@ export default function DashboardPage() {
             className="flex items-center gap-1.5 px-4 py-2 rounded-xl bg-[#15803D] hover:bg-[#166534] text-white text-xs font-bold shadow-xs shadow-emerald-800/15 transition-all"
           >
             <PlusCircle className="w-4 h-4 text-emerald-200" />
-            <span>Thêm mục</span>
+            <span>Ghi thu / chi</span>
           </button>
         </div>
       </div>
@@ -194,15 +194,15 @@ export default function DashboardPage() {
         <div className="py-28">
           <Spinner className="w-8 h-8" />
           <p className="text-center text-xs text-[#78716C] mt-2">
-            Đang mở trang nhật ký...
+            Đang tải dữ liệu thu chi...
           </p>
         </div>
       ) : error ? (
         <div className="p-6 bg-rose-50 border border-rose-200 rounded-3xl text-rose-700 text-sm">
-          <p className="font-bold mb-1">Không thể kết nối đến Backend API:</p>
+          <p className="font-bold mb-1">Không thể kết nối đến máy chủ:</p>
           <p className="text-xs text-rose-600 mb-2">{error}</p>
           <p className="text-xs text-rose-500">
-            Hãy đảm bảo bạn đã chạy <code>cd be && npm run dev</code> trên cổng 4000.
+            Vui lòng thử làm mới lại trang sau giây lát.
           </p>
         </div>
       ) : (
@@ -212,7 +212,7 @@ export default function DashboardPage() {
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
               <div className="p-4 rounded-2xl bg-white border border-[#E8E3D9] shadow-2xs">
                 <span className="text-[11px] font-bold uppercase tracking-wider text-[#78716C]">
-                  Thu nhập tháng {selectedMonth}
+                  Tiền vào tháng {selectedMonth}
                 </span>
                 <div className="text-xl font-black text-[#15803D] tracking-tight mt-1">
                   +{monthlyStats.totalIncome.toLocaleString("vi-VN")} ₫
@@ -221,7 +221,7 @@ export default function DashboardPage() {
 
               <div className="p-4 rounded-2xl bg-white border border-[#E8E3D9] shadow-2xs">
                 <span className="text-[11px] font-bold uppercase tracking-wider text-[#78716C]">
-                  Đã chi tiêu
+                  Tiền ra tháng {selectedMonth}
                 </span>
                 <div className="text-xl font-black text-rose-600 tracking-tight mt-1">
                   -{monthlyStats.totalExpense.toLocaleString("vi-VN")} ₫
@@ -230,7 +230,7 @@ export default function DashboardPage() {
 
               <div className="p-4 rounded-2xl bg-white border border-[#E8E3D9] shadow-2xs">
                 <span className="text-[11px] font-bold uppercase tracking-wider text-[#78716C]">
-                  Dư tích lũy
+                  Còn lại trong tháng
                 </span>
                 <div
                   className={`text-xl font-black tracking-tight mt-1 ${
@@ -309,7 +309,7 @@ export default function DashboardPage() {
       <Modal
         isOpen={isAddModalOpen}
         onClose={() => setIsAddModalOpen(false)}
-        title="Ghi chép giao dịch mới"
+        title="Ghi khoản tiền vào / tiền ra"
       >
         <TransactionForm
           wallets={wallets}
@@ -325,7 +325,7 @@ export default function DashboardPage() {
       <Modal
         isOpen={isTransferModalOpen}
         onClose={() => setIsTransferModalOpen(false)}
-        title="Chuyển tiền nội bộ giữa các ví"
+        title="Chuyển tiền giữa các ví"
       >
         <TransferModal
           wallets={wallets}

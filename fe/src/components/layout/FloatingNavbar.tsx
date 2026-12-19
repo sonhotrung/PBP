@@ -19,19 +19,19 @@ const navItems = [
   {
     href: "/dashboard",
     label: "Nhật ký",
-    fullLabel: "Nhật ký dòng tiền",
+    fullLabel: "Nhật ký thu chi",
     icon: BookOpenText,
   },
   {
     href: "/transactions",
-    label: "Sổ cái",
-    fullLabel: "Sổ cái giao dịch",
+    label: "Lịch sử",
+    fullLabel: "Lịch sử thu chi",
     icon: ReceiptText,
   },
   {
     href: "/budgets",
-    label: "Ngân sách",
-    fullLabel: "Mục tiêu ngân sách",
+    label: "Hạn mức",
+    fullLabel: "Hạn mức chi tiêu",
     icon: Target,
   },
 ];

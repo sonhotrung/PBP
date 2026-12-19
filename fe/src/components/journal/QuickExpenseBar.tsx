@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState, useEffect } from "react";
+import React, { useState } from "react";
 import { ArrowDownLeft, ArrowUpRight, Send } from "lucide-react";
 import { Wallet, Category } from "@/types";
 import { api } from "@/lib/api";
@@ -21,16 +21,9 @@ export default function QuickExpenseBar({
   const [txType, setTxType] = useState<"EXPENSE" | "INCOME">("EXPENSE");
   const [amount, setAmount] = useState<string>("");
   const [description, setDescription] = useState<string>("");
-  const [selectedWalletId, setSelectedWalletId] = useState<string>(wallets[0]?.id || "");
   const [selectedCategoryId, setSelectedCategoryId] = useState<string>("");
   const [loading, setLoading] = useState<boolean>(false);
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
-
-  useEffect(() => {
-    if (wallets.length > 0 && !wallets.some((w) => w.id === selectedWalletId)) {
-      setSelectedWalletId(wallets[0].id);
-    }
-  }, [wallets, selectedWalletId]);
 
   const filteredCategories = categories.filter((c) => c.type === txType);
   const isIncome = txType === "INCOME";
@@ -50,12 +43,8 @@ export default function QuickExpenseBar({
       return;
     }
 
-    const walletId = selectedWalletId || wallets[0]?.id;
-    if (!walletId) {
-      setErrorMsg("Chưa có ví nào để ghi nhận khoản này");
-      return;
-    }
-
+    const defaultWalletId =
+      wallets.find((w) => w.type === "CASH")?.id || wallets[0]?.id || undefined;
     const nowIso = new Date().toISOString();
 
     try {
@@ -65,7 +54,7 @@ export default function QuickExpenseBar({
         type: txType,
         description: description.trim() || (isIncome ? "Khoản tiền vào" : "Khoản tiền ra"),
         date: nowIso,
-        walletId,
+        walletId: defaultWalletId,
         categoryId: selectedCategoryId || filteredCategories[0]?.id || undefined,
       });
 
@@ -82,8 +71,8 @@ export default function QuickExpenseBar({
 
   return (
     <div className="bg-white rounded-3xl border border-[#E8E3D9] shadow-2xs p-3.5 transition-all hover:border-[#D8D2C6] space-y-2.5">
-      {/* Hàng chọn nhanh Tiền ra / Tiền vào */}
-      <div className="flex flex-wrap items-center justify-between gap-2 px-1">
+      {/* Chọn nhanh Tiền ra / Tiền vào */}
+      <div className="flex items-center justify-between gap-2 px-1">
         <div className="flex items-center gap-1.5 bg-[#F4F1EA] p-1 rounded-xl border border-[#E8E3D9]">
           <button
             type="button"
@@ -111,22 +100,9 @@ export default function QuickExpenseBar({
           </button>
         </div>
 
-        {wallets.length > 0 && (
-          <div className="flex items-center gap-1.5">
-            <span className="text-[11px] font-medium text-[#78716C] hidden sm:inline">Ví:</span>
-            <select
-              value={selectedWalletId}
-              onChange={(e) => setSelectedWalletId(e.target.value)}
-              className="text-xs px-2.5 py-1 rounded-xl bg-[#F7F5F0] border border-[#E8E3D9] text-[#44403C] font-semibold focus:outline-none focus:border-[#15803D]"
-            >
-              {wallets.map((w) => (
-                <option key={w.id} value={w.id}>
-                  {w.name}
-                </option>
-              ))}
-            </select>
-          </div>
-        )}
+        <span className="text-[11px] font-medium text-[#78716C] hidden sm:inline">
+          Ghi nhanh khoản hôm nay
+        </span>
       </div>
 
       <form
@@ -196,9 +172,9 @@ export default function QuickExpenseBar({
             type="button"
             onClick={onOpenFullModal}
             className="px-2.5 py-2 text-xs font-semibold text-[#78716C] hover:text-[#1C1917] hover:bg-[#F4F1EA] rounded-xl transition-colors whitespace-nowrap"
-            title="Mở biểu mẫu đầy đủ (chọn ngày, chuyển ví...)"
+            title="Mở biểu mẫu đầy đủ để chọn ngày"
           >
-            Chi tiết...
+            Chọn ngày...
           </button>
         </div>
       </form>

@@ -101,7 +101,7 @@ export interface CreateTransactionData {
   type: TransactionType;
   description?: string;
   date?: string | Date;
-  walletId: string;
+  walletId?: string;
   toWalletId?: string;
   categoryId?: string;
 }

@@ -185,19 +185,19 @@ export default function DailyTimeline({
                       </div>
 
                       <div className="flex items-center flex-wrap gap-x-1.5 gap-y-0.5 mt-0.5 text-[11px] sm:text-xs text-[#78716C]">
-                        {tx.category && (
-                          <span className="font-semibold text-[#57534E]">
-                            {tx.category.name}
-                          </span>
-                        )}
-                        <span>•</span>
-                        <span className="font-medium text-[#78716C] truncate max-w-[160px] sm:max-w-none">
-                          {tx.wallet?.name || "Ví chính"}
+                        <span className="font-semibold text-[#57534E]">
+                          {tx.category?.name || (isIncome ? "Tiền vào" : isTransfer ? "Chuyển ví" : "Tiền ra")}
                         </span>
-                        {isTransfer && tx.toWallet && (
-                          <span className="text-[11px] text-[#15803D] font-bold">
-                            ➔ {tx.toWallet.name}
-                          </span>
+                        {isTransfer && tx.wallet && tx.toWallet && (
+                          <>
+                            <span>•</span>
+                            <span className="font-medium text-[#78716C]">
+                              {tx.wallet.name}
+                            </span>
+                            <span className="text-[11px] text-[#15803D] font-bold">
+                              ➔ {tx.toWallet.name}
+                            </span>
+                          </>
                         )}
                       </div>
                     </div>

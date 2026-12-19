@@ -138,7 +138,6 @@ export default function TransactionsPage() {
               { id: "", label: "Tất cả" },
               { id: "EXPENSE", label: "Tiền ra" },
               { id: "INCOME", label: "Tiền vào" },
-              { id: "TRANSFER", label: "Chuyển ví" },
             ].map((t) => (
               <button
                 key={t.id}

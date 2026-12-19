@@ -11,7 +11,7 @@ const CreateTransactionSchema = z.object({
   type: z.enum(["INCOME", "EXPENSE", "TRANSFER"]),
   description: z.string().optional(),
   date: z.string().optional(),
-  walletId: z.string().min(1),
+  walletId: z.string().optional(),
   toWalletId: z.string().optional(),
   categoryId: z.string().optional(),
 });

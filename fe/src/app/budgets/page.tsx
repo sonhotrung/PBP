@@ -55,14 +55,14 @@ export default function BudgetsPage() {
           </h1>
         </div>
 
-        <div className="flex items-center gap-2">
+        <div className="flex flex-wrap items-center gap-2">
           {/* Month Selector */}
           <div className="flex items-center p-1 bg-white rounded-2xl border border-[#E8E3D9] shadow-2xs">
             {[10, 11, 12].map((m) => (
               <button
                 key={m}
                 onClick={() => setMonth(m)}
-                className={`px-3 py-1.5 text-xs font-bold rounded-xl transition-all ${
+                className={`px-2.5 sm:px-3 py-1.5 text-xs font-bold rounded-xl transition-all ${
                   month === m
                     ? "bg-[#15803D] text-white shadow-xs"
                     : "text-[#78716C] hover:text-[#1C1917]"
@@ -91,7 +91,7 @@ export default function BudgetsPage() {
 
       {/* Danh sách thẻ ngân sách */}
       <div className="space-y-4">
-        <div className="flex items-center justify-between">
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-1">
           <h3 className="text-sm font-bold text-slate-800 uppercase tracking-wider flex items-center gap-2">
             <span>Hạn mức danh mục ({budgets.length})</span>
           </h3>
@@ -105,7 +105,7 @@ export default function BudgetsPage() {
             <Spinner className="w-8 h-8" />
           </div>
         ) : budgets.length === 0 ? (
-          <div className="p-10 text-center bg-white rounded-3xl border border-slate-200 shadow-2xs">
+          <div className="p-8 sm:p-10 text-center bg-white rounded-3xl border border-slate-200 shadow-2xs">
             <p className="text-sm text-slate-500 font-medium">
               Chưa có hạn mức nào cho tháng {month}/{year}.
             </p>
@@ -117,7 +117,7 @@ export default function BudgetsPage() {
             </button>
           </div>
         ) : (
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4">
             {budgets.map((b) => (
               <BudgetCard key={b.budgetId} budget={b} />
             ))}

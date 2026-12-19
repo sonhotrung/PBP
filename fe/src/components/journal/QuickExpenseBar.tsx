@@ -54,9 +54,12 @@ export default function QuickExpenseBar({
 
   return (
     <div className="bg-white rounded-3xl border border-[#E8E3D9] shadow-2xs p-3.5 transition-all hover:border-[#D8D2C6]">
-      <form onSubmit={handleQuickSubmit} className="flex flex-col sm:flex-row items-center gap-2.5">
-        <div className="flex items-center gap-2 w-full sm:w-auto shrink-0 pl-1">
-          <span className="w-8 h-8 rounded-xl bg-[#DCFCE7] flex items-center justify-center text-[#15803D]">
+      <form
+        onSubmit={handleQuickSubmit}
+        className="grid grid-cols-1 sm:grid-cols-2 xl:flex xl:items-center gap-2.5"
+      >
+        <div className="flex items-center gap-2 sm:col-span-2 xl:w-auto shrink-0 pl-1">
+          <span className="w-8 h-8 rounded-xl bg-[#DCFCE7] flex items-center justify-center text-[#15803D] shrink-0">
             <Plus className="w-4 h-4" />
           </span>
           <span className="text-xs font-black text-[#1C1917] whitespace-nowrap">
@@ -65,7 +68,7 @@ export default function QuickExpenseBar({
         </div>
 
         {/* Ô nhập số tiền (Nền Be nhạt) */}
-        <div className="relative w-full sm:w-36 shrink-0">
+        <div className="relative w-full xl:w-32 shrink-0">
           <input
             type="number"
             placeholder="Số tiền (đ)"
@@ -76,19 +79,8 @@ export default function QuickExpenseBar({
           />
         </div>
 
-        {/* Ô nhập mô tả (Nền Be nhạt) */}
-        <div className="w-full sm:flex-1">
-          <input
-            type="text"
-            placeholder="Bạn vừa chi việc gì? (Cà phê, Ăn trưa, Đổ xăng...)"
-            value={description}
-            onChange={(e) => setDescription(e.target.value)}
-            className="w-full text-xs px-3 py-2 rounded-xl bg-[#F7F5F0] border border-[#E8E3D9] text-[#1C1917] focus:outline-none focus:ring-2 focus:ring-[#15803D]/20 focus:border-[#15803D]"
-          />
-        </div>
-
         {/* Chọn danh mục */}
-        <div className="w-full sm:w-36 shrink-0">
+        <div className="w-full xl:w-36 shrink-0 xl:order-4">
           <select
             value={selectedCategoryId}
             onChange={(e) => setSelectedCategoryId(e.target.value)}
@@ -103,12 +95,23 @@ export default function QuickExpenseBar({
           </select>
         </div>
 
+        {/* Ô nhập mô tả (Nền Be nhạt) */}
+        <div className="w-full sm:col-span-2 xl:flex-1 xl:order-3">
+          <input
+            type="text"
+            placeholder="Bạn vừa chi việc gì? (Cà phê, Ăn trưa, Đổ xăng...)"
+            value={description}
+            onChange={(e) => setDescription(e.target.value)}
+            className="w-full text-xs px-3 py-2 rounded-xl bg-[#F7F5F0] border border-[#E8E3D9] text-[#1C1917] focus:outline-none focus:ring-2 focus:ring-[#15803D]/20 focus:border-[#15803D]"
+          />
+        </div>
+
         {/* Nút Lưu (Xanh Lá Cây) & Chi tiết (Be) */}
-        <div className="flex items-center gap-2 w-full sm:w-auto shrink-0">
+        <div className="flex items-center gap-2 w-full sm:col-span-2 xl:w-auto xl:order-5 shrink-0">
           <button
             type="submit"
             disabled={loading || !amount}
-            className="flex-1 sm:flex-none flex items-center justify-center gap-1.5 px-4 py-2 bg-[#15803D] hover:bg-[#166534] disabled:opacity-40 text-white text-xs font-bold rounded-xl transition-all shadow-xs shadow-emerald-800/15"
+            className="flex-1 xl:flex-none flex items-center justify-center gap-1.5 px-4 py-2 bg-[#15803D] hover:bg-[#166534] disabled:opacity-40 text-white text-xs font-bold rounded-xl transition-all shadow-xs shadow-emerald-800/15"
           >
             <Send className="w-3.5 h-3.5" />
             <span>Lưu</span>

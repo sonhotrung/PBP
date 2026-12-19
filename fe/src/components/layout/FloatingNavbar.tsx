@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useState, useEffect, useRef } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import {
@@ -40,6 +40,17 @@ export default function FloatingNavbar() {
   const pathname = usePathname();
   const { user, logout } = useAuth();
   const [showDropdown, setShowDropdown] = useState(false);
+  const dropdownRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    const handleClickOutside = (e: MouseEvent) => {
+      if (dropdownRef.current && !dropdownRef.current.contains(e.target as Node)) {
+        setShowDropdown(false);
+      }
+    };
+    document.addEventListener("mousedown", handleClickOutside);
+    return () => document.removeEventListener("mousedown", handleClickOutside);
+  }, []);
 
   // Ẩn thanh điều hướng khi chưa đăng nhập hoặc đang ở trang đăng nhập
   if (!user || pathname === "/login") {
@@ -47,19 +58,19 @@ export default function FloatingNavbar() {
   }
 
   return (
-    <header className="fixed top-4 left-1/2 -translate-x-1/2 z-50 w-full max-w-fit px-4 pointer-events-none">
-      <nav className="pointer-events-auto flex items-center gap-1.5 sm:gap-2 p-1.5 bg-white/95 backdrop-blur-xl border border-[#E8E3D9] rounded-full shadow-lg shadow-stone-900/5 island-shadow transition-all">
+    <header className="fixed top-3 sm:top-4 left-1/2 -translate-x-1/2 z-50 w-fit max-w-[calc(100vw-1rem)] px-1 sm:px-4 pointer-events-none">
+      <nav className="pointer-events-auto flex items-center gap-1 sm:gap-2 p-1 sm:p-1.5 bg-white/95 backdrop-blur-xl border border-[#E8E3D9] rounded-full shadow-lg shadow-stone-900/5 island-shadow transition-all">
         {/* Brand Logo màu Xanh Lá Cây thanh lịch, ổn định */}
         <Link
           href="/dashboard"
-          className="flex items-center gap-2 pl-2 pr-3 py-1 rounded-full hover:bg-[#F4F1EA] transition-all group shrink-0"
+          className="flex items-center gap-1.5 sm:gap-2 pl-1.5 sm:pl-2 pr-2 sm:pr-3 py-1 rounded-full hover:bg-[#F4F1EA] transition-all group shrink-0"
         >
-          <div className="w-6 h-6 rounded-full bg-[#15803D] flex items-center justify-center text-white shadow-2xs">
+          <div className="w-6 h-6 rounded-full bg-[#15803D] flex items-center justify-center text-white shadow-2xs shrink-0">
             <WalletCards className="w-3.5 h-3.5" />
           </div>
-          <span className="text-xs font-black tracking-tight text-[#15803D] flex items-center gap-1">
+          <span className="text-[11px] sm:text-xs font-black tracking-tight text-[#15803D] flex items-center gap-1">
             <span>PBP</span>
-            <span className="text-[#1C1917] font-bold">Journal</span>
+            <span className="hidden sm:inline text-[#1C1917] font-bold">Journal</span>
           </span>
         </Link>
 
@@ -67,7 +78,7 @@ export default function FloatingNavbar() {
         <div className="h-4 w-px bg-[#E8E3D9] shrink-0" />
 
         {/* Navigation Items (Pills Be + Xanh Lá) */}
-        <div className="flex items-center gap-1">
+        <div className="flex items-center gap-0.5 sm:gap-1">
           {navItems.map((item) => {
             const isActive =
               pathname === item.href || (item.href !== "/dashboard" && pathname.startsWith(item.href));
@@ -78,7 +89,7 @@ export default function FloatingNavbar() {
                 key={item.href}
                 href={item.href}
                 className={cn(
-                  "flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-bold transition-all whitespace-nowrap",
+                  "flex items-center gap-1 sm:gap-1.5 px-2 sm:px-3 py-1.5 rounded-full text-[11px] sm:text-xs font-bold transition-all whitespace-nowrap",
                   isActive
                     ? "bg-[#15803D] text-white shadow-xs shadow-emerald-800/25"
                     : "text-[#57534E] hover:text-[#1C1917] hover:bg-[#F4F1EA]"
@@ -86,12 +97,12 @@ export default function FloatingNavbar() {
               >
                 <Icon
                   className={cn(
-                    "w-3.5 h-3.5",
+                    "w-3.5 h-3.5 shrink-0",
                     isActive ? "text-emerald-100" : "text-[#78716C]"
                   )}
                 />
-                <span className="hidden md:inline">{item.fullLabel}</span>
-                <span className="inline md:hidden">{item.label}</span>
+                <span className="hidden lg:inline">{item.fullLabel}</span>
+                <span className="inline lg:hidden">{item.label}</span>
               </Link>
             );
           })}
@@ -101,13 +112,13 @@ export default function FloatingNavbar() {
         <div className="h-4 w-px bg-[#E8E3D9] shrink-0" />
 
         {/* Khu vực Tài khoản / Đăng nhập */}
-        <div className="relative">
+        <div className="relative shrink-0" ref={dropdownRef}>
           {user ? (
             <div className="relative">
               <button
                 type="button"
                 onClick={() => setShowDropdown(!showDropdown)}
-                className="flex items-center gap-2 pl-1.5 pr-2.5 py-1 rounded-full bg-[#F4F1EA] hover:bg-[#E8E3D9] border border-[#E8E3D9] text-xs font-bold text-[#1C1917] transition-all"
+                className="flex items-center gap-1.5 sm:gap-2 p-1 sm:pl-1.5 sm:pr-2.5 sm:py-1 rounded-full bg-[#F4F1EA] hover:bg-[#E8E3D9] border border-[#E8E3D9] text-xs font-bold text-[#1C1917] transition-all"
                 title={user.name || user.email}
               >
                 {user.avatar ? (
@@ -121,7 +132,7 @@ export default function FloatingNavbar() {
                     <UserIcon className="w-3 h-3" />
                   </div>
                 )}
-                <span className="max-w-[80px] sm:max-w-[120px] truncate text-[11px]">
+                <span className="hidden sm:inline max-w-[100px] md:max-w-[120px] truncate text-[11px]">
                   {user.name || user.email.split("@")[0]}
                 </span>
               </button>
@@ -150,7 +161,7 @@ export default function FloatingNavbar() {
             <Link
               href="/login"
               className={cn(
-                "flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-bold transition-all whitespace-nowrap",
+                "flex items-center gap-1.5 px-2.5 sm:px-3 py-1.5 rounded-full text-xs font-bold transition-all whitespace-nowrap",
                 pathname === "/login"
                   ? "bg-[#15803D] text-white shadow-xs shadow-emerald-800/25"
                   : "bg-[#DCFCE7] hover:bg-[#BBF7D0] text-[#15803D] border border-[#86EFAC]"

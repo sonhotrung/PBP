@@ -122,9 +122,9 @@ export default function DailyTimeline({
       {groups.map((group) => (
         <div key={group.dateStr} className="relative">
           {/* Header của từng ngày (Editorial Journal Date Tag) */}
-          <div className="flex items-center justify-between pb-2 mb-3 border-b border-[#E8E3D9]">
-            <div className="flex items-center gap-2">
-              <span className="w-2 h-2 rounded-full bg-[#15803D]" />
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-1.5 sm:gap-4 pb-2 mb-3 border-b border-[#E8E3D9]">
+            <div className="flex items-center gap-2 flex-wrap">
+              <span className="w-2 h-2 rounded-full bg-[#15803D] shrink-0" />
               <h3 className="text-xs font-black uppercase tracking-wider text-[#1C1917]">
                 {group.label}
               </h3>
@@ -133,7 +133,7 @@ export default function DailyTimeline({
               </span>
             </div>
 
-            <div className="flex items-center gap-3 text-xs font-bold">
+            <div className="flex items-center flex-wrap gap-x-3 gap-y-1 text-xs font-bold">
               {group.totalExpense > 0 && (
                 <span className="text-[#57534E] font-medium">
                   Chi: <span className="text-rose-600 font-bold">-{formatCurrency(group.totalExpense)}</span>
@@ -161,11 +161,11 @@ export default function DailyTimeline({
               return (
                 <div
                   key={tx.id}
-                  className="group flex items-center justify-between p-3.5 bg-white hover:bg-[#FAF7F2] rounded-2xl border border-[#EFECE6] hover:border-[#E0D9CD] shadow-2xs transition-all"
+                  className="group flex items-center justify-between p-3 sm:p-3.5 bg-white hover:bg-[#FAF7F2] rounded-2xl border border-[#EFECE6] hover:border-[#E0D9CD] shadow-2xs transition-all gap-2"
                 >
-                  <div className="flex items-center gap-3.5 min-w-0">
+                  <div className="flex items-center gap-2.5 sm:gap-3.5 min-w-0">
                     <div
-                      className="w-10 h-10 rounded-xl flex items-center justify-center shrink-0 shadow-2xs"
+                      className="w-9 h-9 sm:w-10 sm:h-10 rounded-xl flex items-center justify-center shrink-0 shadow-2xs"
                       style={{
                         backgroundColor: tx.category?.color ? `${tx.category.color}18` : "#F5F2EB",
                         color: tx.category?.color || "#57534E",
@@ -176,22 +176,22 @@ export default function DailyTimeline({
 
                     <div className="min-w-0">
                       <div className="flex items-center gap-2">
-                        <span className="text-sm font-bold text-[#1C1917] truncate">
+                        <span className="text-xs sm:text-sm font-bold text-[#1C1917] truncate">
                           {tx.description || tx.category?.name || "Giao dịch không tên"}
                         </span>
-                        <span className="text-[11px] text-[#A8A29E] flex items-center gap-1 shrink-0">
+                        <span className="hidden xs:inline-flex text-[11px] text-[#A8A29E] items-center gap-1 shrink-0">
                           <Clock className="w-3 h-3" /> {timeStr}
                         </span>
                       </div>
 
-                      <div className="flex items-center gap-2 mt-0.5 text-xs text-[#78716C]">
+                      <div className="flex items-center flex-wrap gap-x-1.5 gap-y-0.5 mt-0.5 text-[11px] sm:text-xs text-[#78716C]">
                         {tx.category && (
                           <span className="font-semibold text-[#57534E]">
                             {tx.category.name}
                           </span>
                         )}
                         <span>•</span>
-                        <span className="font-medium text-[#78716C]">
+                        <span className="font-medium text-[#78716C] truncate max-w-[160px] sm:max-w-none">
                           {tx.wallet?.name || "Ví chính"}
                         </span>
                         {isTransfer && tx.toWallet && (
@@ -203,10 +203,10 @@ export default function DailyTimeline({
                     </div>
                   </div>
 
-                  <div className="flex items-center gap-3 shrink-0 ml-4">
+                  <div className="flex items-center gap-1.5 sm:gap-3 shrink-0 ml-1 sm:ml-4">
                     <div className="text-right">
                       <span
-                        className={`text-sm font-black tracking-tight ${
+                        className={`text-xs sm:text-sm font-black tracking-tight whitespace-nowrap ${
                           isIncome
                             ? "text-[#15803D]"
                             : isTransfer
@@ -222,7 +222,7 @@ export default function DailyTimeline({
                     {onDeleteTransaction && (
                       <button
                         onClick={() => onDeleteTransaction(tx.id)}
-                        className="opacity-0 group-hover:opacity-100 p-1.5 text-slate-300 hover:text-rose-600 hover:bg-rose-50 rounded-lg transition-all"
+                        className="opacity-100 sm:opacity-0 sm:group-hover:opacity-100 p-1.5 text-slate-400 sm:text-slate-300 hover:text-rose-600 hover:bg-rose-50 rounded-lg transition-all"
                         title="Xóa mục này"
                       >
                         <Trash2 className="w-3.5 h-3.5" />

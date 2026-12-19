@@ -19,12 +19,12 @@ export default function RootLayout({
       <body className="bg-[#FAF7F2] text-[#1C1917] antialiased selection:bg-[#DCFCE7] selection:text-[#14532D]">
         <AuthProvider>
           <AuthGuard>
-            <div className="min-h-screen flex flex-col bg-[#FAF7F2]">
+            <div className="min-h-screen flex flex-col bg-[#FAF7F2] overflow-x-hidden">
               {/* Floating Pill Island Navigation */}
               <FloatingNavbar />
 
               {/* Main Workspace */}
-              <main className="flex-1 pt-24 pb-16 px-4 sm:px-6 lg:px-8 max-w-6xl mx-auto w-full">
+              <main className="flex-1 pt-20 sm:pt-24 pb-12 sm:pb-16 px-3 sm:px-6 lg:px-8 max-w-6xl mx-auto w-full">
                 {children}
               </main>
             </div>

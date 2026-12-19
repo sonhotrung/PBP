@@ -170,7 +170,7 @@ export default function PhilosophyHero() {
   const IconComponent = current.icon;
 
   return (
-    <div className="relative overflow-hidden rounded-3xl border border-[#E8E3D9] shadow-[0_8px_30px_rgba(28,25,23,0.08)] min-h-[360px] sm:min-h-[400px] md:min-h-[430px] flex flex-col justify-between p-6 sm:p-8 md:p-10 transition-all group select-none">
+    <div className="relative overflow-hidden rounded-2xl sm:rounded-3xl border border-[#E8E3D9] shadow-[0_8px_30px_rgba(28,25,23,0.08)] min-h-[300px] sm:min-h-[380px] md:min-h-[430px] flex flex-col justify-between p-4 sm:p-8 md:p-10 transition-all group select-none">
       {/* 1. LỚP HÌNH ẢNH NỀN TOÀN BỘ HERO (FULL BACKGROUND) */}
       {!imgError ? (
         <img
@@ -200,19 +200,19 @@ export default function PhilosophyHero() {
 
       {/* 4. NỘI DUNG CHỮ HIỂN THỊ TRỰC TIẾP TRÊN ẢNH (Z-10) */}
       {/* HEADER: TAG, THỨ TỰ & NÚT ĐIỀU KHIỂN */}
-      <div className="relative z-10 flex items-center justify-between gap-3">
-        <div className="flex items-center gap-2.5">
-          <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-black/40 backdrop-blur-md border border-white/25 text-xs font-bold text-white shadow-sm">
-            <IconComponent className="w-3.5 h-3.5 text-[#4ADE80]" />
+      <div className="relative z-10 flex flex-wrap items-center justify-between gap-2 sm:gap-3">
+        <div className="flex items-center gap-1.5 sm:gap-2.5 flex-wrap">
+          <span className="inline-flex items-center gap-1.5 px-2.5 sm:px-3 py-1 sm:py-1.5 rounded-full bg-black/40 backdrop-blur-md border border-white/25 text-[11px] sm:text-xs font-bold text-white shadow-sm">
+            <IconComponent className="w-3.5 h-3.5 text-[#4ADE80] shrink-0" />
             <span>{current.tag}</span>
           </span>
-          <span className="text-xs font-bold text-white/90 tracking-wider bg-black/40 backdrop-blur-md border border-white/20 px-3 py-1 rounded-full shadow-sm">
+          <span className="text-[11px] sm:text-xs font-bold text-white/90 tracking-wider bg-black/40 backdrop-blur-md border border-white/20 px-2.5 sm:px-3 py-1 rounded-full shadow-sm">
             {String(currentIndex + 1).padStart(2, "0")} / {philosophies.length}
           </span>
         </div>
 
         {/* Nút điều khiển lướt triết lý */}
-        <div className="flex items-center gap-1 bg-black/40 backdrop-blur-md border border-white/25 rounded-2xl p-1 shadow-sm">
+        <div className="flex items-center gap-1 bg-black/40 backdrop-blur-md border border-white/25 rounded-2xl p-1 shadow-sm shrink-0">
           <button
             onClick={() => setIsPlaying(!isPlaying)}
             className="p-1.5 rounded-xl text-white/80 hover:text-white hover:bg-white/20 transition-all"
@@ -238,15 +238,15 @@ export default function PhilosophyHero() {
       </div>
 
       {/* BODY: TIÊU ĐỀ & DIỄN GIẢI TRIẾT LÝ NẰM TRỰC TIẾP TRÊN NỀN ẢNH */}
-      <div className="relative z-10 my-auto py-6 sm:py-8 max-w-3xl">
-        <div className="inline-flex items-center gap-2 mb-2.5 text-[#4ADE80] font-bold text-xs tracking-wider uppercase drop-shadow-sm">
+      <div className="relative z-10 my-auto py-4 sm:py-8 max-w-3xl">
+        <div className="inline-flex items-center gap-2 mb-2 text-[#4ADE80] font-bold text-[11px] sm:text-xs tracking-wider uppercase drop-shadow-sm">
           <span className="w-2 h-2 rounded-full bg-[#4ADE80] shadow-[0_0_8px_#4ADE80] animate-pulse" />
           <span>Triết lý tài chính #{current.id}</span>
         </div>
-        <h2 className="text-2xl sm:text-3xl md:text-4xl lg:text-[40px] font-black text-white tracking-tight leading-snug drop-shadow-[0_2px_12px_rgba(0,0,0,0.85)]">
+        <h2 className="text-xl sm:text-3xl md:text-4xl lg:text-[40px] font-black text-white tracking-tight leading-snug drop-shadow-[0_2px_12px_rgba(0,0,0,0.85)]">
           "{current.title}"
         </h2>
-        <p className="text-sm sm:text-base md:text-lg text-white/95 leading-relaxed mt-3 sm:mt-4 font-normal max-w-2xl drop-shadow-[0_2px_8px_rgba(0,0,0,0.8)]">
+        <p className="text-xs sm:text-base md:text-lg text-white/95 leading-relaxed mt-2.5 sm:mt-4 font-normal max-w-2xl drop-shadow-[0_2px_8px_rgba(0,0,0,0.8)]">
           {current.description}
         </p>
       </div>

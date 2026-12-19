@@ -259,7 +259,7 @@ export default function DashboardPage() {
             </div>
 
             {/* CỘT PHẢI (35% = 4 cols): FINANCIAL VITALS SIDEBAR */}
-            <div className="lg:col-span-4 space-y-5">
+            <div className="lg:col-span-4 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-1 gap-5 items-start">
               {/* Thẻ Ví Pockets */}
               <WalletPockets
                 wallets={wallets}
@@ -275,9 +275,9 @@ export default function DashboardPage() {
               />
 
               {/* Cơ cấu chi tiêu theo nhóm */}
-              <div className="bg-white rounded-3xl p-5 border border-[#E8E3D9] shadow-2xs">
+              <div className="bg-white rounded-3xl p-5 border border-[#E8E3D9] shadow-2xs md:col-span-2 lg:col-span-1">
                 <div className="flex items-center gap-2 mb-3">
-                  <span className="w-6 h-6 rounded-lg bg-[#DCFCE7] text-[#15803D] flex items-center justify-center">
+                  <span className="w-6 h-6 rounded-lg bg-[#DCFCE7] text-[#15803D] flex items-center justify-center shrink-0">
                     <PieChartIcon className="w-3.5 h-3.5" />
                   </span>
                   <h3 className="text-xs font-bold uppercase tracking-wider text-[#1C1917]">

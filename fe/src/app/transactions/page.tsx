@@ -93,7 +93,7 @@ export default function TransactionsPage() {
           </h1>
         </div>
 
-        <div className="flex items-center gap-2">
+        <div className="flex flex-wrap items-center gap-2">
           <button
             onClick={() => api.exportCSV(selectedMonth, selectedYear)}
             className="flex items-center gap-1.5 px-3 py-2 rounded-xl bg-white border border-[#E8E3D9] text-[#44403C] hover:bg-[#F4F1EA] hover:text-[#1C1917] text-xs font-bold shadow-2xs transition-colors"
@@ -113,7 +113,7 @@ export default function TransactionsPage() {
       </div>
 
       {/* Bộ lọc Filter Bar dạng Editorial Strip */}
-      <div className="bg-white p-3.5 rounded-2xl border border-[#E8E3D9] shadow-2xs flex flex-wrap items-center justify-between gap-3">
+      <div className="bg-white p-3.5 rounded-2xl border border-[#E8E3D9] shadow-2xs flex flex-col md:flex-row md:items-center justify-between gap-3">
         <div className="flex flex-wrap items-center gap-2">
           {/* Month Selector Pills */}
           <div className="flex items-center p-0.5 bg-[#F4F1EA] rounded-xl border border-[#E8E3D9]">
@@ -121,7 +121,7 @@ export default function TransactionsPage() {
               <button
                 key={m}
                 onClick={() => setSelectedMonth(m)}
-                className={`px-3 py-1 text-xs font-bold rounded-lg transition-all ${
+                className={`px-2.5 sm:px-3 py-1 text-xs font-bold rounded-lg transition-all ${
                   selectedMonth === m
                     ? "bg-[#15803D] text-white shadow-2xs"
                     : "text-[#78716C] hover:text-[#1C1917]"
@@ -133,7 +133,7 @@ export default function TransactionsPage() {
           </div>
 
           {/* Type Filter Pills */}
-          <div className="flex items-center p-0.5 bg-[#F4F1EA] rounded-xl border border-[#E8E3D9]">
+          <div className="flex flex-wrap items-center p-0.5 bg-[#F4F1EA] rounded-xl border border-[#E8E3D9]">
             {[
               { id: "", label: "Tất cả" },
               { id: "EXPENSE", label: "Chi tiêu" },
@@ -143,7 +143,7 @@ export default function TransactionsPage() {
               <button
                 key={t.id}
                 onClick={() => setSelectedType(t.id)}
-                className={`px-2.5 py-1 text-xs font-bold rounded-lg transition-all ${
+                className={`px-2.5 py-1 text-xs font-bold rounded-lg transition-all whitespace-nowrap ${
                   selectedType === t.id
                     ? "bg-[#15803D] text-white shadow-2xs"
                     : "text-[#78716C] hover:text-[#1C1917]"
@@ -156,7 +156,7 @@ export default function TransactionsPage() {
         </div>
 
         {/* Ô tìm kiếm */}
-        <div className="relative w-full sm:w-56">
+        <div className="relative w-full md:w-56 shrink-0">
           <Search className="w-3.5 h-3.5 absolute left-3 top-1/2 -translate-y-1/2 text-[#A8A29E]" />
           <input
             type="text"

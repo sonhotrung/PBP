@@ -3,12 +3,12 @@ generator client {
 }
 
 datasource db {
-  provider = "mongodb"
+  provider = "postgresql"
   url      = env("DATABASE_URL")
 }
 
 model User {
-  id        String   @id @default(auto()) @map("_id") @db.ObjectId
+  id        String   @id @default(uuid())
   email     String   @unique
   password  String
   name      String
@@ -24,7 +24,7 @@ model User {
 }
 
 model Wallet {
-  id        String   @id @default(auto()) @map("_id") @db.ObjectId
+  id        String   @id @default(uuid())
   name      String
   type      String   @default("BANK")
   balance   Float    @default(0)
@@ -33,7 +33,7 @@ model Wallet {
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
 
-  userId    String?  @db.ObjectId
+  userId    String?
   user      User?    @relation(fields: [userId], references: [id], onDelete: Cascade)
 
   outgoingTransactions Transaction[] @relation("SourceWallet")
@@ -43,7 +43,7 @@ model Wallet {
 }
 
 model Category {
-  id        String   @id @default(auto()) @map("_id") @db.ObjectId
+  id        String   @id @default(uuid())
   name      String
   type      String   // INCOME | EXPENSE | TRANSFER
   icon      String   @default("Tag")
@@ -58,7 +58,7 @@ model Category {
 }
 
 model Transaction {
-  id          String    @id @default(auto()) @map("_id") @db.ObjectId
+  id          String    @id @default(uuid())
   amount      Float
   type        String    // INCOME | EXPENSE | TRANSFER
   description String?
@@ -66,16 +66,16 @@ model Transaction {
   createdAt   DateTime  @default(now())
   updatedAt   DateTime  @updatedAt
 
-  userId      String?   @db.ObjectId
+  userId      String?
   user        User?     @relation(fields: [userId], references: [id], onDelete: Cascade)
 
-  walletId    String    @db.ObjectId
+  walletId    String
   wallet      Wallet    @relation("SourceWallet", fields: [walletId], references: [id], onDelete: Cascade)
 
-  toWalletId  String?   @db.ObjectId
+  toWalletId  String?
   toWallet    Wallet?   @relation("DestinationWallet", fields: [toWalletId], references: [id], onDelete: SetNull)
 
-  categoryId  String?   @db.ObjectId
+  categoryId  String?
   category    Category? @relation(fields: [categoryId], references: [id], onDelete: SetNull)
 
   @@index([date])
@@ -85,17 +85,17 @@ model Transaction {
 }
 
 model Budget {
-  id         String   @id @default(auto()) @map("_id") @db.ObjectId
+  id         String   @id @default(uuid())
   amount     Float
   month      Int
   year       Int
   createdAt  DateTime @default(now())
   updatedAt  DateTime @updatedAt
 
-  userId     String?  @db.ObjectId
+  userId     String?
   user       User?    @relation(fields: [userId], references: [id], onDelete: Cascade)
 
-  categoryId String   @db.ObjectId
+  categoryId String
   category   Category @relation(fields: [categoryId], references: [id], onDelete: Cascade)
 
   @@unique([categoryId, month, year, userId])

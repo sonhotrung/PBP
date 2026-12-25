@@ -1,14 +1,14 @@
 "use client";
 
 import React, { useState } from "react";
-import { Plus, Send } from "lucide-react";
+import { ArrowDownLeft, ArrowUpRight, Send } from "lucide-react";
 import { Wallet, Category } from "@/types";
 import { api } from "@/lib/api";
 
 interface QuickExpenseBarProps {
   wallets: Wallet[];
   categories: Category[];
-  onSuccess: () => void;
+  onSuccess: (dateStr?: string) => void;
   onOpenFullModal: () => void;
 }
 
@@ -18,84 +18,119 @@ export default function QuickExpenseBar({
   onSuccess,
   onOpenFullModal,
 }: QuickExpenseBarProps) {
+  const [txType, setTxType] = useState<"EXPENSE" | "INCOME">("EXPENSE");
   const [amount, setAmount] = useState<string>("");
   const [description, setDescription] = useState<string>("");
-  const [selectedWalletId, setSelectedWalletId] = useState<string>(wallets[0]?.id || "");
   const [selectedCategoryId, setSelectedCategoryId] = useState<string>("");
   const [loading, setLoading] = useState<boolean>(false);
+  const [errorMsg, setErrorMsg] = useState<string | null>(null);
 
-  const expenseCategories = categories.filter((c) => c.type === "EXPENSE");
+  const filteredCategories = categories.filter((c) => c.type === txType);
+  const isIncome = txType === "INCOME";
+
+  const handleTypeChange = (nextType: "EXPENSE" | "INCOME") => {
+    setTxType(nextType);
+    setSelectedCategoryId("");
+    setErrorMsg(null);
+  };
 
   const handleQuickSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
+    setErrorMsg(null);
     const numAmount = parseFloat(amount.replace(/[^0-9]/g, ""));
-    if (!numAmount || numAmount <= 0) return;
+    if (!numAmount || numAmount <= 0) {
+      setErrorMsg("Vui lòng nhập số tiền hợp lệ lớn hơn 0");
+      return;
+    }
+
+    const defaultWalletId =
+      wallets.find((w) => w.type === "CASH")?.id || wallets[0]?.id || undefined;
+    const nowIso = new Date().toISOString();
 
     try {
       setLoading(true);
       await api.createTransaction({
         amount: numAmount,
-        type: "EXPENSE",
-        description: description.trim() || "Chi tiêu nhanh",
-        date: new Date().toISOString(),
-        walletId: selectedWalletId || wallets[0]?.id || "",
-        categoryId: selectedCategoryId || expenseCategories[0]?.id,
+        type: txType,
+        description: description.trim() || (isIncome ? "Khoản tiền vào" : "Khoản tiền ra"),
+        date: nowIso,
+        walletId: defaultWalletId,
+        categoryId: selectedCategoryId || filteredCategories[0]?.id || undefined,
       });
 
       setAmount("");
       setDescription("");
-      onSuccess();
-    } catch (err: any) {
-      alert(err.message || "Lỗi khi thêm nhanh");
+      onSuccess(nowIso);
+    } catch (err: unknown) {
+      const msg = err instanceof Error ? err.message : "Không thể lưu khoản vừa nhập";
+      setErrorMsg(msg);
     } finally {
       setLoading(false);
     }
   };
 
   return (
-    <div className="bg-white rounded-3xl border border-[#E8E3D9] shadow-2xs p-3.5 transition-all hover:border-[#D8D2C6]">
-      <form onSubmit={handleQuickSubmit} className="flex flex-col sm:flex-row items-center gap-2.5">
-        <div className="flex items-center gap-2 w-full sm:w-auto shrink-0 pl-1">
-          <span className="w-8 h-8 rounded-xl bg-[#DCFCE7] flex items-center justify-center text-[#15803D]">
-            <Plus className="w-4 h-4" />
-          </span>
-          <span className="text-xs font-black text-[#1C1917] whitespace-nowrap">
-            Ghi nhanh:
-          </span>
+    <div className="bg-white border border-[#E8E3D9] shadow-2xs p-3.5 transition-all hover:border-[#D8D2C6] space-y-2.5">
+      {/* Chọn nhanh Tiền ra / Tiền vào */}
+      <div className="flex items-center justify-between gap-2 px-1">
+        <div className="flex items-center gap-1.5 bg-[#F4F1EA] p-1 border border-[#E8E3D9]">
+          <button
+            type="button"
+            onClick={() => handleTypeChange("EXPENSE")}
+            className={`flex items-center gap-1 px-2.5 py-1 text-xs font-bold transition-all ${
+              !isIncome
+                ? "bg-rose-600 text-white shadow-2xs"
+                : "text-[#57534E] hover:text-[#1C1917]"
+            }`}
+          >
+            <ArrowUpRight className="w-3.5 h-3.5" />
+            <span>Tiền ra</span>
+          </button>
+          <button
+            type="button"
+            onClick={() => handleTypeChange("INCOME")}
+            className={`flex items-center gap-1 px-2.5 py-1 text-xs font-bold transition-all ${
+              isIncome
+                ? "bg-[#15803D] text-white shadow-2xs"
+                : "text-[#57534E] hover:text-[#1C1917]"
+            }`}
+          >
+            <ArrowDownLeft className="w-3.5 h-3.5" />
+            <span>Tiền vào</span>
+          </button>
         </div>
 
-        {/* Ô nhập số tiền (Nền Be nhạt) */}
-        <div className="relative w-full sm:w-36 shrink-0">
+        <span className="text-[11px] font-medium text-[#78716C] hidden sm:inline">
+          Ghi nhanh khoản hôm nay
+        </span>
+      </div>
+
+      <form
+        onSubmit={handleQuickSubmit}
+        className="grid grid-cols-1 sm:grid-cols-2 xl:flex xl:items-center gap-2.5"
+      >
+        {/* Ô nhập số tiền */}
+        <div className="relative w-full xl:w-36 shrink-0">
           <input
             type="number"
-            placeholder="Số tiền (đ)"
+            min="1"
+            placeholder="Số tiền (VNĐ)"
             value={amount}
             onChange={(e) => setAmount(e.target.value)}
-            className="w-full text-xs font-bold px-3 py-2 rounded-xl bg-[#F7F5F0] border border-[#E8E3D9] text-[#1C1917] focus:outline-none focus:ring-2 focus:ring-[#15803D]/20 focus:border-[#15803D]"
+            className="w-full text-xs font-bold px-3 py-2 bg-[#F7F5F0] border border-[#E8E3D9] text-[#1C1917] focus:outline-none focus:ring-2 focus:ring-[#15803D]/20 focus:border-[#15803D]"
             required
           />
         </div>
 
-        {/* Ô nhập mô tả (Nền Be nhạt) */}
-        <div className="w-full sm:flex-1">
-          <input
-            type="text"
-            placeholder="Bạn vừa chi việc gì? (Cà phê, Ăn trưa, Đổ xăng...)"
-            value={description}
-            onChange={(e) => setDescription(e.target.value)}
-            className="w-full text-xs px-3 py-2 rounded-xl bg-[#F7F5F0] border border-[#E8E3D9] text-[#1C1917] focus:outline-none focus:ring-2 focus:ring-[#15803D]/20 focus:border-[#15803D]"
-          />
-        </div>
-
         {/* Chọn danh mục */}
-        <div className="w-full sm:w-36 shrink-0">
+        <div className="w-full xl:w-40 shrink-0 xl:order-3">
           <select
             value={selectedCategoryId}
             onChange={(e) => setSelectedCategoryId(e.target.value)}
-            className="w-full text-xs px-2.5 py-2 rounded-xl bg-[#F7F5F0] border border-[#E8E3D9] text-[#44403C] focus:outline-none focus:border-[#15803D] font-medium"
+            className="w-full text-xs px-2.5 py-2 bg-[#F7F5F0] border border-[#E8E3D9] text-[#44403C] focus:outline-none focus:border-[#15803D] font-medium"
           >
             <option value="">-- Danh mục --</option>
-            {expenseCategories.map((c) => (
+            {filteredCategories.map((c) => (
               <option key={c.id} value={c.id}>
                 {c.name}
               </option>
@@ -103,27 +138,50 @@ export default function QuickExpenseBar({
           </select>
         </div>
 
-        {/* Nút Lưu (Xanh Lá Cây) & Chi tiết (Be) */}
-        <div className="flex items-center gap-2 w-full sm:w-auto shrink-0">
+        {/* Ô nhập ghi chú */}
+        <div className="w-full sm:col-span-2 xl:flex-1 xl:order-2">
+          <input
+            type="text"
+            placeholder={
+              isIncome
+                ? "Nhận từ nguồn nào? (Lương, Thưởng, Bán đồ...)"
+                : "Chi cho việc gì? (Cà phê, Ăn trưa, Đổ xăng...)"
+            }
+            value={description}
+            onChange={(e) => setDescription(e.target.value)}
+            className="w-full text-xs px-3 py-2 bg-[#F7F5F0] border border-[#E8E3D9] text-[#1C1917] focus:outline-none focus:ring-2 focus:ring-[#15803D]/20 focus:border-[#15803D]"
+          />
+        </div>
+
+        {/* Nút Lưu & Chi tiết */}
+        <div className="flex items-center gap-2 w-full sm:col-span-2 xl:w-auto xl:order-4 shrink-0">
           <button
             type="submit"
             disabled={loading || !amount}
-            className="flex-1 sm:flex-none flex items-center justify-center gap-1.5 px-4 py-2 bg-[#15803D] hover:bg-[#166534] disabled:opacity-40 text-white text-xs font-bold rounded-xl transition-all shadow-xs shadow-emerald-800/15"
+            className={`flex-1 xl:flex-none flex items-center justify-center gap-1.5 px-4 py-2 disabled:opacity-40 text-white text-xs font-bold transition-all shadow-xs ${
+              isIncome
+                ? "bg-[#15803D] hover:bg-[#166534] shadow-emerald-800/15"
+                : "bg-rose-600 hover:bg-rose-700 shadow-rose-800/15"
+            }`}
           >
             <Send className="w-3.5 h-3.5" />
-            <span>Lưu</span>
+            <span>{loading ? "Đang lưu..." : isIncome ? "Ghi tiền vào" : "Ghi tiền ra"}</span>
           </button>
 
           <button
             type="button"
             onClick={onOpenFullModal}
-            className="px-2.5 py-2 text-xs font-semibold text-[#78716C] hover:text-[#1C1917] hover:bg-[#F4F1EA] rounded-xl transition-colors whitespace-nowrap"
-            title="Mở form chi tiết"
+            className="px-2.5 py-2 text-xs font-semibold text-[#78716C] hover:text-[#1C1917] hover:bg-[#F4F1EA] transition-colors whitespace-nowrap"
+            title="Mở biểu mẫu đầy đủ để chọn ngày"
           >
-            Chi tiết...
+            Chọn ngày...
           </button>
         </div>
       </form>
+
+      {errorMsg && (
+        <p className="text-xs text-rose-600 font-medium px-2">{errorMsg}</p>
+      )}
     </div>
   );
 }

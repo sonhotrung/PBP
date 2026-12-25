@@ -9,13 +9,11 @@ import { Wallet, Category } from "@/types";
 import { api } from "@/lib/api";
 
 const schema = z.object({
-  type: z.enum(["INCOME", "EXPENSE", "TRANSFER"]),
+  type: z.enum(["INCOME", "EXPENSE"]),
   amount: z.number().min(1, "Số tiền phải lớn hơn 0"),
   description: z.string().optional(),
   date: z.string(),
-  walletId: z.string().min(1, "Vui lòng chọn ví"),
   categoryId: z.string().optional(),
-  toWalletId: z.string().optional(),
 });
 
 type FormData = z.infer<typeof schema>;
@@ -23,7 +21,7 @@ type FormData = z.infer<typeof schema>;
 interface TransactionFormProps {
   wallets: Wallet[];
   categories: Category[];
-  onSuccess: () => void;
+  onSuccess: (dateStr?: string) => void;
 }
 
 export default function TransactionForm({
@@ -46,15 +44,23 @@ export default function TransactionForm({
       type: "EXPENSE",
       amount: 50000,
       date: "",
-      walletId: wallets[0]?.id || "",
+      categoryId: "",
     },
   });
 
   React.useEffect(() => {
-    setValue("date", new Date().toISOString().split("T")[0]);
+    const now = new Date();
+    const localDate = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, "0")}-${String(
+      now.getDate()
+    ).padStart(2, "0")}`;
+    setValue("date", localDate);
   }, [setValue]);
 
   const selectedType = watch("type");
+
+  React.useEffect(() => {
+    setValue("categoryId", "");
+  }, [selectedType, setValue]);
 
   const filteredCategories = categories.filter((c) => c.type === selectedType);
 
@@ -63,36 +69,22 @@ export default function TransactionForm({
       setLoading(true);
       setError(null);
 
-      if (data.type === "TRANSFER") {
-        if (!data.toWalletId) {
-          setError("Vui lòng chọn ví nhận tiền");
-          return;
-        }
-        if (data.walletId === data.toWalletId) {
-          setError("Ví chuyển và ví nhận phải khác nhau");
-          return;
-        }
-        await api.transferMoney({
-          amount: data.amount,
-          fromWalletId: data.walletId,
-          toWalletId: data.toWalletId,
-          description: data.description,
-          date: data.date,
-        });
-      } else {
-        await api.createTransaction({
-          amount: data.amount,
-          type: data.type,
-          description: data.description,
-          date: data.date,
-          walletId: data.walletId,
-          categoryId: data.categoryId,
-        });
-      }
+      const isoDate = data.date ? new Date(`${data.date}T12:00:00`).toISOString() : new Date().toISOString();
+      const defaultWalletId =
+        wallets.find((w) => w.type === "CASH")?.id || wallets[0]?.id || undefined;
 
-      onSuccess();
+      await api.createTransaction({
+        amount: data.amount,
+        type: data.type,
+        description: data.description,
+        date: isoDate,
+        walletId: defaultWalletId,
+        categoryId: data.categoryId || undefined,
+      });
+
+      onSuccess(isoDate);
     } catch (err: any) {
-      setError(err.message || "Đã xảy ra lỗi khi tạo giao dịch");
+      setError(err.message || "Không thể lưu khoản vừa nhập, vui lòng thử lại");
     } finally {
       setLoading(false);
     }
@@ -101,21 +93,20 @@ export default function TransactionForm({
   return (
     <form onSubmit={handleSubmit(onSubmit)} className="space-y-4">
       {error && (
-        <div className="p-3 bg-rose-50 text-rose-600 rounded-xl text-xs font-medium border border-rose-100">
+        <div className="p-3 bg-rose-50 text-rose-600 text-xs font-medium border border-rose-100">
           {error}
         </div>
       )}
 
-      {/* Chọn loại giao dịch */}
+      {/* Chọn loại khoản tiền */}
       <div>
         <label className="text-xs font-semibold text-slate-600 block mb-1.5">
-          Loại giao dịch
+          Loại khoản tiền
         </label>
-        <div className="grid grid-cols-3 gap-2">
+        <div className="grid grid-cols-2 gap-2">
           {[
-            { id: "EXPENSE", label: "Chi tiêu", color: "peer-checked:bg-rose-500" },
-            { id: "INCOME", label: "Thu nhập", color: "peer-checked:bg-emerald-500" },
-            { id: "TRANSFER", label: "Chuyển tiền", color: "peer-checked:bg-blue-500" },
+            { id: "EXPENSE", label: "Tiền ra", color: "peer-checked:bg-rose-600" },
+            { id: "INCOME", label: "Tiền vào", color: "peer-checked:bg-[#15803D]" },
           ].map((item) => (
             <label key={item.id} className="relative cursor-pointer">
               <input
@@ -125,7 +116,7 @@ export default function TransactionForm({
                 className="peer sr-only"
               />
               <div
-                className={`py-2 text-center text-xs font-semibold rounded-xl border border-slate-200 text-slate-600 peer-checked:text-white transition-all ${item.color} peer-checked:border-transparent`}
+                className={`py-2.5 text-center text-xs font-bold border border-slate-200 text-slate-600 peer-checked:text-white transition-all ${item.color} peer-checked:border-transparent`}
               >
                 {item.label}
               </div>
@@ -137,13 +128,13 @@ export default function TransactionForm({
       {/* Số tiền */}
       <div>
         <label className="text-xs font-semibold text-slate-600 block mb-1.5">
-          Số tiền (VND)
+          Số tiền (VNĐ)
         </label>
         <input
           type="number"
           step="1000"
           {...register("amount", { valueAsNumber: true })}
-          className="w-full px-4 py-2.5 rounded-xl border border-slate-200 text-slate-900 font-semibold focus:outline-none focus:ring-2 focus:ring-blue-500 text-base"
+          className="w-full px-4 py-2.5 border border-slate-200 text-slate-900 font-semibold focus:outline-none focus:ring-2 focus:ring-emerald-600 text-base"
           placeholder="50,000"
         />
         {errors.amount && (
@@ -153,92 +144,62 @@ export default function TransactionForm({
         )}
       </div>
 
-      {/* Ghi chú mô tả */}
+      {/* Ghi chú */}
       <div>
         <label className="text-xs font-semibold text-slate-600 block mb-1.5">
-          Ghi chú / Mô tả
+          Ghi chú
         </label>
         <input
           type="text"
           {...register("description")}
-          className="w-full px-4 py-2.5 rounded-xl border border-slate-200 text-slate-900 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500"
-          placeholder="Ăn trưa, Đổ xăng, Mua đồ..."
+          className="w-full px-4 py-2.5 border border-slate-200 text-slate-900 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-600"
+          placeholder={
+            selectedType === "INCOME"
+              ? "Ví dụ: Lương tháng, Thưởng dự án..."
+              : "Ví dụ: Ăn trưa, Đổ xăng, Mua sắm..."
+          }
         />
       </div>
 
-      {/* Ngày giao dịch */}
+      {/* Ngày thực hiện */}
       <div>
         <label className="text-xs font-semibold text-slate-600 block mb-1.5">
-          Ngày giao dịch
+          Ngày thực hiện
         </label>
         <input
           type="date"
           {...register("date")}
-          className="w-full px-4 py-2.5 rounded-xl border border-slate-200 text-slate-900 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500"
+          className="w-full px-4 py-2.5 border border-slate-200 text-slate-900 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-600"
         />
       </div>
 
-      {/* Ví tiền nguồn */}
+      {/* Chọn Danh mục */}
       <div>
         <label className="text-xs font-semibold text-slate-600 block mb-1.5">
-          {selectedType === "TRANSFER" ? "Từ ví nguồn" : "Ví thanh toán"}
+          Danh mục {selectedType === "INCOME" ? "tiền vào" : "tiền ra"}
         </label>
         <select
-          {...register("walletId")}
-          className="w-full px-4 py-2.5 rounded-xl border border-slate-200 text-slate-900 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500 bg-white"
+          {...register("categoryId")}
+          className="w-full px-4 py-2.5 border border-slate-200 text-slate-900 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-600 bg-white"
         >
-          {wallets.map((w) => (
-            <option key={w.id} value={w.id}>
-              {w.name} ({w.type === "BANK" ? "Ngân hàng" : "Tiền mặt"})
+          <option value="">-- Chọn danh mục --</option>
+          {filteredCategories.map((c) => (
+            <option key={c.id} value={c.id}>
+              {c.name}
             </option>
           ))}
         </select>
       </div>
 
-      {/* Nếu là Chuyển tiền: Ví đích */}
-      {selectedType === "TRANSFER" ? (
-        <div>
-          <label className="text-xs font-semibold text-slate-600 block mb-1.5">
-            Đến ví nhận tiền
-          </label>
-          <select
-            {...register("toWalletId")}
-            className="w-full px-4 py-2.5 rounded-xl border border-slate-200 text-slate-900 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500 bg-white"
-          >
-            <option value="">-- Chọn ví nhận --</option>
-            {wallets.map((w) => (
-              <option key={w.id} value={w.id}>
-                {w.name} ({w.type === "BANK" ? "Ngân hàng" : "Tiền mặt"})
-              </option>
-            ))}
-          </select>
-        </div>
-      ) : (
-        /* Nếu là Thu/Chi: Chọn Danh mục */
-        <div>
-          <label className="text-xs font-semibold text-slate-600 block mb-1.5">
-            Danh mục
-          </label>
-          <select
-            {...register("categoryId")}
-            className="w-full px-4 py-2.5 rounded-xl border border-slate-200 text-slate-900 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500 bg-white"
-          >
-            <option value="">-- Chọn danh mục --</option>
-            {filteredCategories.map((c) => (
-              <option key={c.id} value={c.id}>
-                {c.name}
-              </option>
-            ))}
-          </select>
-        </div>
-      )}
-
       <div className="pt-2">
         <Button type="submit" disabled={loading} className="w-full py-2.5 font-semibold">
-          {loading ? "Đang xử lý..." : "Lưu giao dịch"}
+          {loading
+            ? "Đang lưu..."
+            : selectedType === "INCOME"
+            ? "Lưu khoản tiền vào"
+            : "Lưu khoản tiền ra"}
         </Button>
       </div>
     </form>
   );
 }
-

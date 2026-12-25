@@ -55,18 +55,45 @@ export class TransactionService {
 
   static async create(data: CreateTransactionData, userId?: string) {
     const effectiveUserId = await getEffectiveUserId(userId);
-    const wallet = await prisma.wallet.findUnique({ where: { id: data.walletId } });
-    if (!wallet) throw new Error(`Wallet not found: ${data.walletId}`);
+    let targetWalletId = data.walletId?.trim();
+
+    if (targetWalletId) {
+      const wallet = await prisma.wallet.findUnique({ where: { id: targetWalletId } });
+      if (!wallet) throw new Error(`Không tìm thấy ví: ${targetWalletId}`);
+    } else {
+      let defaultWallet = await prisma.wallet.findFirst({
+        where: effectiveUserId ? { userId: effectiveUserId, type: "CASH" } : { type: "CASH" },
+      });
+      if (!defaultWallet) {
+        defaultWallet = await prisma.wallet.findFirst({
+          where: effectiveUserId ? { userId: effectiveUserId } : {},
+          orderBy: { createdAt: "asc" },
+        });
+      }
+      if (!defaultWallet) {
+        defaultWallet = await prisma.wallet.create({
+          data: {
+            name: "Ví cá nhân",
+            type: "CASH",
+            balance: 0,
+            currency: "VND",
+            color: "#15803D",
+            userId: effectiveUserId,
+          },
+        });
+      }
+      targetWalletId = defaultWallet.id;
+    }
 
     const transaction = await prisma.transaction.create({
       data: {
         amount: data.amount,
         type: data.type as TransactionType,
-        description: data.description,
+        description: data.description || null,
         date: data.date ? new Date(data.date) : new Date(),
-        walletId: data.walletId,
-        toWalletId: data.toWalletId ?? null,
-        categoryId: data.categoryId ?? null,
+        walletId: targetWalletId,
+        toWalletId: data.toWalletId || null,
+        categoryId: data.categoryId || null,
         userId: effectiveUserId,
       },
       include: transactionInclude,
@@ -74,28 +101,33 @@ export class TransactionService {
 
     // Update wallet balance
     if (data.type === "INCOME") {
-      await prisma.wallet.update({ where: { id: data.walletId }, data: { balance: { increment: data.amount } } });
+      await prisma.wallet.update({ where: { id: targetWalletId }, data: { balance: { increment: data.amount } } });
     } else if (data.type === "EXPENSE") {
-      await prisma.wallet.update({ where: { id: data.walletId }, data: { balance: { decrement: data.amount } } });
+      await prisma.wallet.update({ where: { id: targetWalletId }, data: { balance: { decrement: data.amount } } });
     }
 
     return transaction;
   }
 
   static async transfer(data: CreateTransactionData, userId?: string) {
-    if (!data.toWalletId) throw new Error("toWalletId is required for transfers");
+    if (!data.walletId || !data.toWalletId) throw new Error("Cần chọn ví nguồn và ví nhận");
     const effectiveUserId = await getEffectiveUserId(userId);
+
+    const transferCategory =
+      data.categoryId ||
+      (await prisma.category.findFirst({ where: { type: "TRANSFER" }, select: { id: true } }))?.id ||
+      null;
 
     const [transaction] = await prisma.$transaction([
       prisma.transaction.create({
         data: {
           amount: data.amount,
           type: "TRANSFER",
-          description: data.description,
+          description: data.description || "Chuyển tiền nội bộ",
           date: data.date ? new Date(data.date) : new Date(),
           walletId: data.walletId,
           toWalletId: data.toWalletId,
-          categoryId: data.categoryId ?? null,
+          categoryId: transferCategory,
           userId: effectiveUserId,
         },
       }),
@@ -145,6 +177,8 @@ export class TransactionService {
       totalIncome,
       totalExpense,
       netBalance: totalIncome - totalExpense,
+      month,
+      year,
       transactionCount: transactions.length,
     };
   }
@@ -166,12 +200,15 @@ export class TransactionService {
       include: { category: { select: { id: true, name: true, color: true, icon: true } } },
     });
 
+    const grandTotal = transactions.reduce((sum, tx) => sum + tx.amount, 0);
     const map = new Map<string, CategorySpending>();
     for (const tx of transactions) {
       if (!tx.categoryId || !tx.category) continue;
       const existing = map.get(tx.categoryId);
       if (existing) {
         existing.total += tx.amount;
+        existing.count += 1;
+        existing.percentage = grandTotal > 0 ? Math.round((existing.total / grandTotal) * 10000) / 100 : 0;
       } else {
         map.set(tx.categoryId, {
           categoryId: tx.categoryId,
@@ -179,6 +216,8 @@ export class TransactionService {
           categoryColor: tx.category.color,
           categoryIcon: tx.category.icon,
           total: tx.amount,
+          count: 1,
+          percentage: grandTotal > 0 ? Math.round((tx.amount / grandTotal) * 10000) / 100 : 0,
         });
       }
     }

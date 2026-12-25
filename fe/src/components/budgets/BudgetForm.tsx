@@ -38,6 +38,8 @@ export default function BudgetForm({
   const {
     register,
     handleSubmit,
+    watch,
+    setValue,
     formState: { errors },
   } = useForm<FormData>({
     resolver: zodResolver(schema),
@@ -48,6 +50,13 @@ export default function BudgetForm({
       year: currentYear,
     },
   });
+
+  const selectedCatId = watch("categoryId");
+  React.useEffect(() => {
+    if (expenseCategories.length > 0 && !selectedCatId) {
+      setValue("categoryId", expenseCategories[0].id);
+    }
+  }, [expenseCategories, selectedCatId, setValue]);
 
   const onSubmit = async (data: FormData) => {
     try {
@@ -65,7 +74,7 @@ export default function BudgetForm({
   return (
     <form onSubmit={handleSubmit(onSubmit)} className="space-y-4">
       {error && (
-        <div className="p-3 bg-rose-50 text-rose-600 rounded-xl text-xs font-medium border border-rose-100">
+        <div className="p-3 bg-rose-50 text-rose-600 text-xs font-medium border border-rose-100">
           {error}
         </div>
       )}
@@ -77,7 +86,7 @@ export default function BudgetForm({
         </label>
         <select
           {...register("categoryId")}
-          className="w-full px-4 py-2.5 rounded-xl border border-slate-200 text-slate-900 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500 bg-white"
+          className="w-full px-4 py-2.5 border border-slate-200 text-slate-900 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500 bg-white"
         >
           {expenseCategories.map((c) => (
             <option key={c.id} value={c.id}>
@@ -95,13 +104,13 @@ export default function BudgetForm({
       {/* Số tiền ngân sách */}
       <div>
         <label className="text-xs font-semibold text-slate-600 block mb-1.5">
-          Hạn mức ngân sách (VND)
+          Hạn mức tối đa mỗi tháng (VNĐ)
         </label>
         <input
           type="number"
           step="100000"
           {...register("amount", { valueAsNumber: true })}
-          className="w-full px-4 py-2.5 rounded-xl border border-slate-200 text-slate-900 font-semibold focus:outline-none focus:ring-2 focus:ring-blue-500 text-base"
+          className="w-full px-4 py-2.5 border border-slate-200 text-slate-900 font-semibold focus:outline-none focus:ring-2 focus:ring-blue-500 text-base"
           placeholder="3,000,000"
         />
         {errors.amount && (
@@ -122,7 +131,7 @@ export default function BudgetForm({
             min="1"
             max="12"
             {...register("month", { valueAsNumber: true })}
-            className="w-full px-4 py-2 rounded-xl border border-slate-200 text-slate-900 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500"
+            className="w-full px-4 py-2 border border-slate-200 text-slate-900 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500"
           />
         </div>
         <div>
@@ -132,14 +141,14 @@ export default function BudgetForm({
           <input
             type="number"
             {...register("year", { valueAsNumber: true })}
-            className="w-full px-4 py-2 rounded-xl border border-slate-200 text-slate-900 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500"
+            className="w-full px-4 py-2 border border-slate-200 text-slate-900 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500"
           />
         </div>
       </div>
 
       <div className="pt-2">
         <Button type="submit" disabled={loading} className="w-full py-2.5 font-semibold">
-          {loading ? "Đang lưu..." : "Thiết lập ngân sách"}
+          {loading ? "Đang lưu..." : "Lưu hạn mức"}
         </Button>
       </div>
     </form>

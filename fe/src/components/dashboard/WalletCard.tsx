@@ -16,7 +16,7 @@ export default function WalletCard({ wallet }: WalletCardProps) {
       <div className="flex items-center justify-between mb-3">
         <div className="flex items-center gap-3">
           <div
-            className="w-10 h-10 rounded-xl flex items-center justify-center text-white shadow-sm"
+            className="w-10 h-10 flex items-center justify-center text-white shadow-sm"
             style={{ backgroundColor: wallet.color || (isBank ? "#2563EB" : "#10B981") }}
           >
             {isBank ? <Building2 className="w-5 h-5" /> : <Banknote className="w-5 h-5" />}

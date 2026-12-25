@@ -24,7 +24,7 @@ export default function RootLayout({
       <body className="bg-[#FAF7F2] text-[#1C1917] antialiased selection:bg-[#DCFCE7] selection:text-[#14532D]">
         <AuthProvider>
           <AuthGuard>
-            <div className="min-h-screen flex flex-col bg-[#FAF7F2] overflow-x-hidden">
+            <div className="min-h-screen flex flex-col bg-[#FAF7F2] overflow-x-clip">
               {/* Full-Width Horizontal Navbar */}
               <FloatingNavbar />
 

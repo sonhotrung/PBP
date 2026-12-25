@@ -60,22 +60,22 @@ export default function FloatingNavbar() {
   }
 
   return (
-    <header className="sticky top-0 z-50 w-full border-b border-[#E8E3D9] bg-[#FAF7F2]/95 backdrop-blur-md">
-      <div className="mx-auto flex max-w-6xl min-h-18 sm:min-h-20 items-center justify-between gap-3 px-4 sm:px-6">
-        {/* Logo phóng to bên trái */}
+    <header className="sticky top-0 z-50 w-full border-b border-[#E8E3D9] bg-[#FAF7F2]">
+      <div className="mx-auto flex max-w-6xl min-h-20 sm:min-h-24 items-center justify-between gap-4 px-4 sm:px-6">
+        {/* Logo lớn rõ nét bên trái */}
         <Link
           href="/dashboard"
-          className="inline-flex min-w-0 items-center shrink-0 hover:opacity-90 transition-opacity py-1"
+          className="inline-flex min-w-0 items-center shrink-0 hover:opacity-90 transition-opacity py-1.5"
           aria-label="PBP Journal Trang chủ"
         >
           <img
             src="/logo/brand_logo.png"
             alt="PBP Journal"
-            className="h-14 sm:h-16 w-auto max-w-[260px] object-contain"
+            className="h-16 sm:h-20 w-auto max-w-[320px] object-contain"
           />
         </Link>
 
-        {/* Thanh điều hướng ở giữa (giống Info Shield: full-height + gạch chân 2px) */}
+        {/* Thanh điều hướng ở giữa (chuẩn full-height + gạch chân 2px) */}
         <nav
           id="main-navigation"
           aria-label="Điều hướng chính"
@@ -84,7 +84,7 @@ export default function FloatingNavbar() {
             mobileMenuOpen ? "block" : "hidden"
           )}
         >
-          <ul className="mx-auto flex max-w-6xl flex-col md:flex-row md:gap-5 xl:gap-7">
+          <ul className="mx-auto flex max-w-6xl flex-col md:flex-row md:gap-6 xl:gap-8">
             {navItems.map((item) => {
               const isActive =
                 pathname === item.href ||
@@ -96,7 +96,7 @@ export default function FloatingNavbar() {
                     href={item.href}
                     aria-current={isActive ? "page" : undefined}
                     className={cn(
-                      "flex min-h-11 items-center border-b-2 py-2 text-sm font-bold transition hover:border-[#15803D] hover:text-[#15803D] md:min-h-20 whitespace-nowrap",
+                      "flex min-h-12 items-center border-b-2 py-2 text-sm font-bold transition hover:border-[#15803D] hover:text-[#15803D] md:min-h-24 whitespace-nowrap",
                       isActive
                         ? "border-[#15803D] text-[#15803D]"
                         : "border-transparent text-[#1C1917]"
@@ -118,7 +118,7 @@ export default function FloatingNavbar() {
                 <button
                   type="button"
                   onClick={() => setShowDropdown(!showDropdown)}
-                  className="flex items-center gap-2 px-3 py-2 bg-white hover:bg-[#F4F1EA] border border-[#E8E3D9] text-xs font-bold text-[#1C1917] transition-colors"
+                  className="flex items-center gap-2 px-3.5 py-2 bg-white hover:bg-[#F4F1EA] border border-[#E8E3D9] text-xs font-bold text-[#1C1917] transition-colors"
                   title={user.name || user.email}
                 >
                   {user.avatar ? (
@@ -132,7 +132,7 @@ export default function FloatingNavbar() {
                       <UserIcon className="w-3.5 h-3.5" />
                     </div>
                   )}
-                  <span className="hidden sm:inline max-w-[120px] truncate text-xs">
+                  <span className="hidden sm:inline max-w-[130px] truncate text-xs">
                     {user.name || user.email.split("@")[0]}
                   </span>
                   <ChevronDown className="w-3.5 h-3.5 text-[#78716C]" />

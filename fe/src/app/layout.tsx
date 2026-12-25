@@ -29,7 +29,7 @@ export default function RootLayout({
               <FloatingNavbar />
 
               {/* Main Workspace */}
-              <main className="flex-1 pt-5 sm:pt-7 pb-12 sm:pb-16 px-3 sm:px-6 lg:px-8 max-w-6xl mx-auto w-full">
+              <main className="flex-1 w-full">
                 {children}
               </main>
             </div>

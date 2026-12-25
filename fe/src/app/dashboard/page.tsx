@@ -129,93 +129,106 @@ export default function DashboardPage() {
   };
 
   return (
-    <div className="max-w-6xl mx-auto space-y-6 pb-16">
-      {/* Editorial Journal Top Header */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pt-2">
-        <div className="space-y-1">
-          <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-slate-400">
-            <BookOpen className="w-4 h-4 text-slate-500" />
-            <span>Ghi chép tài chính hằng ngày</span>
-          </div>
-          <h1 className="text-2xl font-black text-slate-900 tracking-tight">
-            Thu chi & Số dư
-          </h1>
-        </div>
-
-        {/* Thanh chọn tháng & Nút chức năng */}
-        <div className="flex flex-wrap items-center gap-2">
-          {/* Month Selector Pills */}
-          <div className="flex items-center p-1 bg-white border border-[#E8E3D9] shadow-2xs">
-            {[10, 11, 12].map((m) => (
-              <button
-                key={m}
-                onClick={() => setSelectedMonth(m)}
-                className={`px-3 py-1.5 text-xs font-bold transition-all ${
-                  selectedMonth === m
-                    ? "bg-[#15803D] text-white shadow-xs"
-                    : "text-[#57534E] hover:text-[#1C1917]"
-                }`}
-              >
-                Tháng {m}
-              </button>
-            ))}
-          </div>
-
-          <button
-            onClick={loadData}
-            className="p-2 bg-white border border-[#E8E3D9] text-[#78716C] hover:text-[#1C1917] hover:bg-[#F4F1EA] shadow-2xs transition-colors"
-            title="Làm mới dữ liệu"
-          >
-            <RefreshCw className="w-4 h-4" />
-          </button>
-
-          <button
-            onClick={() => api.exportCSV(selectedMonth, selectedYear)}
-            className="flex items-center gap-1.5 px-3 py-2 bg-white border border-[#E8E3D9] text-[#44403C] hover:bg-[#F4F1EA] hover:text-[#1C1917] text-xs font-bold shadow-2xs transition-colors"
-          >
-            <Download className="w-3.5 h-3.5" />
-            <span className="hidden sm:inline">Xuất CSV</span>
-          </button>
-
-          <button
-            onClick={() => setIsAddModalOpen(true)}
-            className="flex items-center gap-1.5 px-4 py-2 bg-[#15803D] hover:bg-[#166534] text-white text-xs font-bold shadow-xs shadow-emerald-800/15 transition-all"
-          >
-            <PlusCircle className="w-4 h-4 text-emerald-200" />
-            <span>Ghi thu / chi</span>
-          </button>
-        </div>
-      </div>
-
-      {/* HERO CHẠY 10 TRIẾT LÝ SỬ DỤNG TIỀN */}
+    <div className="w-full pb-16">
+      {/* 1. HERO FULL-WIDTH NGAY DƯỚI NAVBAR */}
       <PhilosophyHero />
 
-      {loading ? (
-        <div className="py-28">
-          <Spinner className="w-8 h-8" />
-          <p className="text-center text-xs text-[#78716C] mt-2">
-            Đang tải dữ liệu thu chi...
-          </p>
+      <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pt-6 space-y-6">
+        {/* 2. THANH TIÊU ĐỀ & ĐIỀU KHIỂN THÁNG */}
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div className="space-y-1">
+            <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-slate-400">
+              <BookOpen className="w-4 h-4 text-slate-500" />
+              <span>Ghi chép tài chính hằng ngày</span>
+            </div>
+            <h1 className="text-2xl font-black text-slate-900 tracking-tight">
+              Thu chi &amp; Số dư
+            </h1>
+          </div>
+
+          {/* Thanh chọn tháng & Nút chức năng */}
+          <div className="flex flex-wrap items-center gap-2">
+            {/* Month Selector */}
+            <div className="flex items-center p-1 bg-white border border-[#E8E3D9] shadow-2xs">
+              {[10, 11, 12].map((m) => (
+                <button
+                  key={m}
+                  onClick={() => setSelectedMonth(m)}
+                  className={`px-3 py-1.5 text-xs font-bold transition-all ${
+                    selectedMonth === m
+                      ? "bg-[#15803D] text-white shadow-xs"
+                      : "text-[#57534E] hover:text-[#1C1917]"
+                  }`}
+                >
+                  Tháng {m}
+                </button>
+              ))}
+            </div>
+
+            <button
+              onClick={loadData}
+              className="p-2 bg-white border border-[#E8E3D9] text-[#78716C] hover:text-[#1C1917] hover:bg-[#F4F1EA] shadow-2xs transition-colors"
+              title="Làm mới dữ liệu"
+            >
+              <RefreshCw className="w-4 h-4" />
+            </button>
+
+            <button
+              onClick={() => api.exportCSV(selectedMonth, selectedYear)}
+              className="flex items-center gap-1.5 px-3 py-2 bg-white border border-[#E8E3D9] text-[#44403C] hover:bg-[#F4F1EA] hover:text-[#1C1917] text-xs font-bold shadow-2xs transition-colors"
+            >
+              <Download className="w-3.5 h-3.5" />
+              <span className="hidden sm:inline">Xuất CSV</span>
+            </button>
+
+            <button
+              onClick={() => setIsAddModalOpen(true)}
+              className="flex items-center gap-1.5 px-4 py-2 bg-[#15803D] hover:bg-[#166534] text-white text-xs font-bold shadow-xs shadow-emerald-800/15 transition-all"
+            >
+              <PlusCircle className="w-4 h-4 text-emerald-200" />
+              <span>Ghi thu / chi</span>
+            </button>
+          </div>
         </div>
-      ) : error ? (
-        <div className="p-6 bg-rose-50 border border-rose-200 text-rose-700 text-sm">
-          <p className="font-bold mb-1">Không thể kết nối đến máy chủ:</p>
-          <p className="text-xs text-rose-600 mb-2">{error}</p>
-          <p className="text-xs text-rose-500">
-            Vui lòng thử làm mới lại trang sau giây lát.
-          </p>
-        </div>
-      ) : (
-        <>
-          {/* Tổng quan tháng 3 thẻ tinh tế */}
-          {monthlyStats && (
-            <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
+
+        {loading ? (
+          <div className="py-28">
+            <Spinner className="w-8 h-8" />
+            <p className="text-center text-xs text-[#78716C] mt-2">
+              Đang tải dữ liệu thu chi...
+            </p>
+          </div>
+        ) : error ? (
+          <div className="p-6 bg-rose-50 border border-rose-200 text-rose-700 text-sm">
+            <p className="font-bold mb-1">Không thể kết nối đến máy chủ:</p>
+            <p className="text-xs text-rose-600 mb-2">{error}</p>
+            <p className="text-xs text-rose-500">
+              Vui lòng thử làm mới lại trang sau giây lát.
+            </p>
+          </div>
+        ) : (
+          <>
+            {/* 3. 4 THẺ CON SỐ CỐT LÕI TRÊN 1 HÀNG */}
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+              <div className="p-4 bg-white border border-[#E8E3D9] shadow-2xs">
+                <span className="text-[11px] font-bold uppercase tracking-wider text-[#78716C]">
+                  Tổng số dư hiện có
+                </span>
+                <div
+                  className={`text-xl font-black tracking-tight mt-1 ${
+                    totalBalance >= 0 ? "text-[#1C1917]" : "text-rose-600"
+                  }`}
+                >
+                  {totalBalance.toLocaleString("vi-VN")} ₫
+                </div>
+              </div>
+
               <div className="p-4 bg-white border border-[#E8E3D9] shadow-2xs">
                 <span className="text-[11px] font-bold uppercase tracking-wider text-[#78716C]">
                   Tiền vào tháng {selectedMonth}
                 </span>
                 <div className="text-xl font-black text-[#15803D] tracking-tight mt-1">
-                  +{monthlyStats.totalIncome.toLocaleString("vi-VN")} ₫
+                  +{(monthlyStats?.totalIncome || 0).toLocaleString("vi-VN")} ₫
                 </div>
               </div>
 
@@ -224,7 +237,7 @@ export default function DashboardPage() {
                   Tiền ra tháng {selectedMonth}
                 </span>
                 <div className="text-xl font-black text-rose-600 tracking-tight mt-1">
-                  -{monthlyStats.totalExpense.toLocaleString("vi-VN")} ₫
+                  -{(monthlyStats?.totalExpense || 0).toLocaleString("vi-VN")} ₫
                 </div>
               </div>
 
@@ -234,76 +247,73 @@ export default function DashboardPage() {
                 </span>
                 <div
                   className={`text-xl font-black tracking-tight mt-1 ${
-                    monthlyStats.netBalance >= 0 ? "text-[#1C1917]" : "text-rose-600"
+                    (monthlyStats?.netBalance || 0) >= 0 ? "text-[#1C1917]" : "text-rose-600"
                   }`}
                 >
-                  {monthlyStats.netBalance >= 0 ? "+" : ""}
-                  {monthlyStats.netBalance.toLocaleString("vi-VN")} ₫
+                  {(monthlyStats?.netBalance || 0) >= 0 ? "+" : ""}
+                  {(monthlyStats?.netBalance || 0).toLocaleString("vi-VN")} ₫
                 </div>
               </div>
             </div>
-          )}
 
-          {/* BỐ CỤC 2 CỘT CHÍNH (EDITORIAL JOURNAL LAYOUT) */}
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
-            {/* CỘT TRÁI (65% = 8 cols): DAILY TIMELINE FEED */}
-            <div className="lg:col-span-8 space-y-5">
-              {/* Thẻ nhận định thông minh hôm nay */}
-              <DailyInsightCard
-                forecast={forecast}
-                budgetStatus={budgetStatus}
-                todaySpent={todaySpent}
-              />
-
-              {/* Thanh nhập nhanh 1 dòng kiểu Quick Note */}
-              <QuickExpenseBar
-                wallets={wallets}
-                categories={categories}
-                onSuccess={handleTransactionSaved}
-                onOpenFullModal={() => setIsAddModalOpen(true)}
-              />
-
-              {/* Dòng thời gian Timeline theo từng ngày */}
-              <div className="pt-2">
-                <DailyTimeline
-                  transactions={transactions}
-                  onDeleteTransaction={handleDeleteTransaction}
+            {/* 4. BỐ CỤC 2 CỘT CHÍNH */}
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+              {/* CỘT TRÁI (65% = 8 cols): GHI NHANH -> TÌNH HÌNH HÔM NAY -> LỊCH SỬ */}
+              <div className="lg:col-span-8 space-y-5">
+                {/* Thanh nhập nhanh Tiền vào / Tiền ra ngay đầu cột thao tác */}
+                <QuickExpenseBar
+                  wallets={wallets}
+                  categories={categories}
+                  onSuccess={handleTransactionSaved}
+                  onOpenFullModal={() => setIsAddModalOpen(true)}
                 />
-              </div>
-            </div>
 
-            {/* CỘT PHẢI (35% = 4 cols): FINANCIAL VITALS SIDEBAR */}
-            <div className="lg:col-span-4 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-1 gap-5 items-start">
-              {/* Thẻ Ví Pockets */}
-              <WalletPockets
-                wallets={wallets}
-                totalBalance={totalBalance}
-                onOpenTransfer={() => setIsTransferModalOpen(true)}
-              />
+                {/* Thẻ nhận định thông minh hôm nay */}
+                <DailyInsightCard
+                  forecast={forecast}
+                  budgetStatus={budgetStatus}
+                  todaySpent={todaySpent}
+                />
 
-              {/* Hạn mức ngân sách */}
-              <BudgetHealthList
-                budgets={budgetStatus}
-                month={selectedMonth}
-                year={selectedYear}
-              />
-
-              {/* Cơ cấu chi tiêu theo nhóm */}
-              <div className="bg-white p-5 border border-[#E8E3D9] shadow-2xs md:col-span-2 lg:col-span-1">
-                <div className="flex items-center gap-2 mb-3">
-                  <span className="w-6 h-6 bg-[#DCFCE7] text-[#15803D] flex items-center justify-center shrink-0">
-                    <PieChartIcon className="w-3.5 h-3.5" />
-                  </span>
-                  <h3 className="text-xs font-bold uppercase tracking-wider text-[#1C1917]">
-                    Cơ cấu chi tiêu
-                  </h3>
+                {/* Dòng thời gian Timeline theo từng ngày */}
+                <div className="pt-1">
+                  <DailyTimeline
+                    transactions={transactions}
+                    onDeleteTransaction={handleDeleteTransaction}
+                  />
                 </div>
-                <ExpenseByCategoryChart data={categoryStats} />
+              </div>
+
+              {/* CỘT PHẢI (35% = 4 cols): HẠN MỨC -> CƠ CẤU CHI TIÊU */}
+              <div className="lg:col-span-4 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-1 gap-5 items-start">
+                {/* Hạn mức ngân sách */}
+                <BudgetHealthList
+                  budgets={budgetStatus}
+                  month={selectedMonth}
+                  year={selectedYear}
+                />
+
+                {/* Cơ cấu chi tiêu theo nhóm */}
+                <div
+                  className={`bg-white p-5 border border-[#E8E3D9] shadow-2xs ${
+                    budgetStatus.length === 0 ? "md:col-span-2 lg:col-span-1" : ""
+                  }`}
+                >
+                  <div className="flex items-center gap-2 mb-3">
+                    <span className="w-6 h-6 bg-[#DCFCE7] text-[#15803D] flex items-center justify-center shrink-0">
+                      <PieChartIcon className="w-3.5 h-3.5" />
+                    </span>
+                    <h3 className="text-xs font-bold uppercase tracking-wider text-[#1C1917]">
+                      Cơ cấu chi tiêu
+                    </h3>
+                  </div>
+                  <ExpenseByCategoryChart data={categoryStats} />
+                </div>
               </div>
             </div>
-          </div>
-        </>
-      )}
+          </>
+        )}
+      </div>
 
       {/* Modal Thêm Giao Dịch Đầy Đủ */}
       <Modal

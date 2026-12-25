@@ -61,21 +61,21 @@ export default function FloatingNavbar() {
 
   return (
     <header className="sticky top-0 z-50 w-full border-b border-[#E8E3D9] bg-[#FAF7F2]">
-      <div className="mx-auto flex w-full max-w-7xl min-h-20 sm:min-h-24 items-center justify-between gap-4 lg:gap-8 px-4 sm:px-6 lg:px-8">
-        {/* Logo lớn rõ nét bên trái */}
+      <div className="mx-auto flex w-full max-w-6xl min-h-16 items-center justify-between gap-4 px-4 sm:px-6">
+        {/* Logo bên trái kích thước tiêu chuẩn */}
         <Link
           href="/dashboard"
-          className="inline-flex min-w-0 items-center shrink-0 hover:opacity-90 transition-opacity py-1.5"
+          className="inline-flex min-w-0 items-center shrink-0 hover:opacity-90 transition-opacity py-1"
           aria-label="PBP Journal Trang chủ"
         >
           <img
             src="/logo/brand_logo.png"
             alt="PBP Journal"
-            className="h-16 sm:h-20 w-auto max-w-[320px] object-contain"
+            className="h-10 sm:h-12 w-auto max-w-[200px] object-contain"
           />
         </Link>
 
-        {/* Thanh điều hướng trải đều toàn bộ phần giữa navbar */}
+        {/* Thanh điều hướng ở giữa (64px tiêu chuẩn) */}
         <nav
           id="main-navigation"
           aria-label="Điều hướng chính"
@@ -96,7 +96,7 @@ export default function FloatingNavbar() {
                     href={item.href}
                     aria-current={isActive ? "page" : undefined}
                     className={cn(
-                      "flex min-h-12 items-center border-b-2 py-2.5 md:px-4 lg:px-6 text-base lg:text-[17px] font-bold tracking-tight transition hover:border-[#15803D] hover:text-[#15803D] md:min-h-24 whitespace-nowrap",
+                      "flex min-h-11 items-center border-b-2 py-2 md:px-4 text-sm font-bold transition hover:border-[#15803D] hover:text-[#15803D] md:min-h-16 whitespace-nowrap",
                       isActive
                         ? "border-[#15803D] text-[#15803D]"
                         : "border-transparent text-[#1C1917]"
@@ -118,24 +118,24 @@ export default function FloatingNavbar() {
                 <button
                   type="button"
                   onClick={() => setShowDropdown(!showDropdown)}
-                  className="flex items-center gap-2 px-3.5 py-2 bg-white hover:bg-[#F4F1EA] border border-[#E8E3D9] text-xs font-bold text-[#1C1917] transition-colors"
+                  className="flex items-center gap-2 px-3 py-1.5 bg-[#15803D] hover:bg-[#166534] border border-[#15803D] text-xs font-bold text-white transition-colors"
                   title={user.name || user.email}
                 >
                   {user.avatar ? (
                     <img
                       src={user.avatar}
                       alt={user.name}
-                      className="w-6 h-6 object-cover border border-[#E8E3D9]"
+                      className="w-5 h-5 object-cover border border-white/40"
                     />
                   ) : (
-                    <div className="w-6 h-6 bg-[#15803D] text-white flex items-center justify-center text-[10px]">
-                      <UserIcon className="w-3.5 h-3.5" />
+                    <div className="w-5 h-5 bg-white/20 text-white flex items-center justify-center text-[10px]">
+                      <UserIcon className="w-3 h-3" />
                     </div>
                   )}
-                  <span className="hidden sm:inline max-w-[130px] truncate text-xs">
+                  <span className="hidden sm:inline max-w-[120px] truncate text-xs">
                     {user.name || user.email.split("@")[0]}
                   </span>
-                  <ChevronDown className="w-3.5 h-3.5 text-[#78716C]" />
+                  <ChevronDown className="w-3.5 h-3.5 text-emerald-100" />
                 </button>
 
                 {/* Dropdown Menu Đăng xuất */}

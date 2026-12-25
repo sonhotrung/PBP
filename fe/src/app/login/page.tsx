@@ -84,7 +84,7 @@ export default function LoginPage() {
   };
 
   return (
-    <div className="max-w-md mx-auto my-6 sm:my-10">
+    <div className="max-w-md mx-auto px-4 py-8 sm:py-12">
       {/* Thẻ Box chính phong cách Tạp chí Tài chính */}
       <div className="bg-white border border-[#E8E3D9] shadow-xl shadow-stone-900/5 p-6 sm:p-8 transition-all">
         {/* Header Logo */}

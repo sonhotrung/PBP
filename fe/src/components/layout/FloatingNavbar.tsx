@@ -61,7 +61,7 @@ export default function FloatingNavbar() {
 
   return (
     <header className="sticky top-0 z-50 w-full border-b border-[#E8E3D9] bg-[#FAF7F2]">
-      <div className="mx-auto flex max-w-6xl min-h-20 sm:min-h-24 items-center justify-between gap-4 px-4 sm:px-6">
+      <div className="mx-auto flex w-full max-w-7xl min-h-20 sm:min-h-24 items-center justify-between gap-4 lg:gap-8 px-4 sm:px-6 lg:px-8">
         {/* Logo lớn rõ nét bên trái */}
         <Link
           href="/dashboard"
@@ -75,28 +75,28 @@ export default function FloatingNavbar() {
           />
         </Link>
 
-        {/* Thanh điều hướng ở giữa (chuẩn full-height + gạch chân 2px) */}
+        {/* Thanh điều hướng trải đều toàn bộ phần giữa navbar */}
         <nav
           id="main-navigation"
           aria-label="Điều hướng chính"
           className={cn(
-            "absolute inset-x-0 top-full max-h-[70dvh] overflow-auto border-b border-[#E8E3D9] bg-[#FAF7F2] px-4 md:static md:block md:max-h-none md:overflow-visible md:border-0 md:bg-transparent md:px-0",
+            "absolute inset-x-0 top-full max-h-[70dvh] overflow-auto border-b border-[#E8E3D9] bg-[#FAF7F2] px-4 md:static md:block md:flex-1 md:max-h-none md:overflow-visible md:border-0 md:bg-transparent md:px-0",
             mobileMenuOpen ? "block" : "hidden"
           )}
         >
-          <ul className="mx-auto flex max-w-6xl flex-col md:flex-row md:gap-6 xl:gap-8">
+          <ul className="flex w-full flex-col md:flex-row md:items-center md:justify-evenly">
             {navItems.map((item) => {
               const isActive =
                 pathname === item.href ||
                 (item.href !== "/dashboard" && pathname.startsWith(item.href));
 
               return (
-                <li key={item.href}>
+                <li key={item.href} className="md:flex md:justify-center">
                   <Link
                     href={item.href}
                     aria-current={isActive ? "page" : undefined}
                     className={cn(
-                      "flex min-h-12 items-center border-b-2 py-2 text-sm font-bold transition hover:border-[#15803D] hover:text-[#15803D] md:min-h-24 whitespace-nowrap",
+                      "flex min-h-12 items-center border-b-2 py-2.5 md:px-4 lg:px-6 text-base lg:text-[17px] font-bold tracking-tight transition hover:border-[#15803D] hover:text-[#15803D] md:min-h-24 whitespace-nowrap",
                       isActive
                         ? "border-[#15803D] text-[#15803D]"
                         : "border-transparent text-[#1C1917]"

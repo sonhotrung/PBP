@@ -59,16 +59,16 @@ export default function FloatingNavbar() {
 
   return (
     <header className="sticky top-0 z-50 w-full bg-white/95 backdrop-blur-md border-b border-[#E8E3D9] shadow-2xs">
-      <div className="max-w-6xl mx-auto px-3 sm:px-6 lg:px-8 h-14 sm:h-16 flex items-center justify-between gap-4">
+      <div className="max-w-6xl mx-auto px-3 sm:px-6 lg:px-8 h-16 sm:h-20 flex items-center justify-between gap-4">
         {/* Logo bên trái */}
         <Link
           href="/dashboard"
-          className="flex items-center shrink-0 hover:opacity-90 transition-opacity"
+          className="flex items-center shrink-0 hover:opacity-90 transition-opacity py-1"
         >
           <img
-            src="/logo/light_logo.png"
+            src="/logo/brand_logo.png"
             alt="PBP Journal"
-            className="h-8 sm:h-10 w-auto object-contain"
+            className="h-11 sm:h-14 w-auto object-contain"
           />
         </Link>
 

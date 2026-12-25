@@ -90,9 +90,9 @@ export default function LoginPage() {
         {/* Header Logo */}
         <div className="text-center mb-6">
           <img
-            src="/logo/light_logo.png"
+            src="/logo/brand_logo.png"
             alt="PBP Journal"
-            className="h-14 sm:h-16 w-auto mx-auto object-contain mb-2"
+            className="h-16 sm:h-20 w-auto mx-auto object-contain mb-3"
           />
           <p className="text-xs text-[#78716C] mt-1 font-medium">
             Quản lý tiền vào, tiền ra &amp; chi tiêu hằng ngày

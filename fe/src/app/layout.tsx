@@ -8,9 +8,9 @@ export const metadata: Metadata = {
   title: "PBP Journal - Quản lý Tài chính Cá nhân",
   description: "Ứng dụng quản lý tiền vào, tiền ra & chi tiêu cá nhân thông minh",
   icons: {
-    icon: "/logo/logo.png",
-    shortcut: "/logo/logo.png",
-    apple: "/logo/logo.png",
+    icon: "/logo/favicon.png",
+    shortcut: "/logo/favicon.png",
+    apple: "/logo/favicon.png",
   },
 };
 

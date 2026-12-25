@@ -93,7 +93,7 @@ export default function TransactionForm({
   return (
     <form onSubmit={handleSubmit(onSubmit)} className="space-y-4">
       {error && (
-        <div className="p-3 bg-rose-50 text-rose-600 rounded-xl text-xs font-medium border border-rose-100">
+        <div className="p-3 bg-rose-50 text-rose-600 text-xs font-medium border border-rose-100">
           {error}
         </div>
       )}
@@ -116,7 +116,7 @@ export default function TransactionForm({
                 className="peer sr-only"
               />
               <div
-                className={`py-2.5 text-center text-xs font-bold rounded-xl border border-slate-200 text-slate-600 peer-checked:text-white transition-all ${item.color} peer-checked:border-transparent`}
+                className={`py-2.5 text-center text-xs font-bold border border-slate-200 text-slate-600 peer-checked:text-white transition-all ${item.color} peer-checked:border-transparent`}
               >
                 {item.label}
               </div>
@@ -134,7 +134,7 @@ export default function TransactionForm({
           type="number"
           step="1000"
           {...register("amount", { valueAsNumber: true })}
-          className="w-full px-4 py-2.5 rounded-xl border border-slate-200 text-slate-900 font-semibold focus:outline-none focus:ring-2 focus:ring-emerald-600 text-base"
+          className="w-full px-4 py-2.5 border border-slate-200 text-slate-900 font-semibold focus:outline-none focus:ring-2 focus:ring-emerald-600 text-base"
           placeholder="50,000"
         />
         {errors.amount && (
@@ -152,7 +152,7 @@ export default function TransactionForm({
         <input
           type="text"
           {...register("description")}
-          className="w-full px-4 py-2.5 rounded-xl border border-slate-200 text-slate-900 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-600"
+          className="w-full px-4 py-2.5 border border-slate-200 text-slate-900 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-600"
           placeholder={
             selectedType === "INCOME"
               ? "Ví dụ: Lương tháng, Thưởng dự án..."
@@ -169,7 +169,7 @@ export default function TransactionForm({
         <input
           type="date"
           {...register("date")}
-          className="w-full px-4 py-2.5 rounded-xl border border-slate-200 text-slate-900 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-600"
+          className="w-full px-4 py-2.5 border border-slate-200 text-slate-900 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-600"
         />
       </div>
 
@@ -180,7 +180,7 @@ export default function TransactionForm({
         </label>
         <select
           {...register("categoryId")}
-          className="w-full px-4 py-2.5 rounded-xl border border-slate-200 text-slate-900 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-600 bg-white"
+          className="w-full px-4 py-2.5 border border-slate-200 text-slate-900 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-600 bg-white"
         >
           <option value="">-- Chọn danh mục --</option>
           {filteredCategories.map((c) => (

@@ -43,9 +43,9 @@ export default function BudgetCard({ budget }: BudgetCardProps) {
       </div>
 
       {/* Progress Bar */}
-      <div className="w-full h-2.5 bg-slate-100 rounded-full overflow-hidden mb-3">
+      <div className="w-full h-2.5 bg-slate-100 overflow-hidden mb-3">
         <div
-          className={`h-full rounded-full transition-all duration-500 ${progressBarColor}`}
+          className={`h-full transition-all duration-500 ${progressBarColor}`}
           style={{ width: `${cappedPercentage}%` }}
         />
       </div>

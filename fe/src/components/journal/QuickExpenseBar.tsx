@@ -70,14 +70,14 @@ export default function QuickExpenseBar({
   };
 
   return (
-    <div className="bg-white rounded-3xl border border-[#E8E3D9] shadow-2xs p-3.5 transition-all hover:border-[#D8D2C6] space-y-2.5">
+    <div className="bg-white border border-[#E8E3D9] shadow-2xs p-3.5 transition-all hover:border-[#D8D2C6] space-y-2.5">
       {/* Chọn nhanh Tiền ra / Tiền vào */}
       <div className="flex items-center justify-between gap-2 px-1">
-        <div className="flex items-center gap-1.5 bg-[#F4F1EA] p-1 rounded-xl border border-[#E8E3D9]">
+        <div className="flex items-center gap-1.5 bg-[#F4F1EA] p-1 border border-[#E8E3D9]">
           <button
             type="button"
             onClick={() => handleTypeChange("EXPENSE")}
-            className={`flex items-center gap-1 px-2.5 py-1 rounded-lg text-xs font-bold transition-all ${
+            className={`flex items-center gap-1 px-2.5 py-1 text-xs font-bold transition-all ${
               !isIncome
                 ? "bg-rose-600 text-white shadow-2xs"
                 : "text-[#57534E] hover:text-[#1C1917]"
@@ -89,7 +89,7 @@ export default function QuickExpenseBar({
           <button
             type="button"
             onClick={() => handleTypeChange("INCOME")}
-            className={`flex items-center gap-1 px-2.5 py-1 rounded-lg text-xs font-bold transition-all ${
+            className={`flex items-center gap-1 px-2.5 py-1 text-xs font-bold transition-all ${
               isIncome
                 ? "bg-[#15803D] text-white shadow-2xs"
                 : "text-[#57534E] hover:text-[#1C1917]"
@@ -117,7 +117,7 @@ export default function QuickExpenseBar({
             placeholder="Số tiền (VNĐ)"
             value={amount}
             onChange={(e) => setAmount(e.target.value)}
-            className="w-full text-xs font-bold px-3 py-2 rounded-xl bg-[#F7F5F0] border border-[#E8E3D9] text-[#1C1917] focus:outline-none focus:ring-2 focus:ring-[#15803D]/20 focus:border-[#15803D]"
+            className="w-full text-xs font-bold px-3 py-2 bg-[#F7F5F0] border border-[#E8E3D9] text-[#1C1917] focus:outline-none focus:ring-2 focus:ring-[#15803D]/20 focus:border-[#15803D]"
             required
           />
         </div>
@@ -127,7 +127,7 @@ export default function QuickExpenseBar({
           <select
             value={selectedCategoryId}
             onChange={(e) => setSelectedCategoryId(e.target.value)}
-            className="w-full text-xs px-2.5 py-2 rounded-xl bg-[#F7F5F0] border border-[#E8E3D9] text-[#44403C] focus:outline-none focus:border-[#15803D] font-medium"
+            className="w-full text-xs px-2.5 py-2 bg-[#F7F5F0] border border-[#E8E3D9] text-[#44403C] focus:outline-none focus:border-[#15803D] font-medium"
           >
             <option value="">-- Danh mục --</option>
             {filteredCategories.map((c) => (
@@ -149,7 +149,7 @@ export default function QuickExpenseBar({
             }
             value={description}
             onChange={(e) => setDescription(e.target.value)}
-            className="w-full text-xs px-3 py-2 rounded-xl bg-[#F7F5F0] border border-[#E8E3D9] text-[#1C1917] focus:outline-none focus:ring-2 focus:ring-[#15803D]/20 focus:border-[#15803D]"
+            className="w-full text-xs px-3 py-2 bg-[#F7F5F0] border border-[#E8E3D9] text-[#1C1917] focus:outline-none focus:ring-2 focus:ring-[#15803D]/20 focus:border-[#15803D]"
           />
         </div>
 
@@ -158,7 +158,7 @@ export default function QuickExpenseBar({
           <button
             type="submit"
             disabled={loading || !amount}
-            className={`flex-1 xl:flex-none flex items-center justify-center gap-1.5 px-4 py-2 disabled:opacity-40 text-white text-xs font-bold rounded-xl transition-all shadow-xs ${
+            className={`flex-1 xl:flex-none flex items-center justify-center gap-1.5 px-4 py-2 disabled:opacity-40 text-white text-xs font-bold transition-all shadow-xs ${
               isIncome
                 ? "bg-[#15803D] hover:bg-[#166534] shadow-emerald-800/15"
                 : "bg-rose-600 hover:bg-rose-700 shadow-rose-800/15"
@@ -171,7 +171,7 @@ export default function QuickExpenseBar({
           <button
             type="button"
             onClick={onOpenFullModal}
-            className="px-2.5 py-2 text-xs font-semibold text-[#78716C] hover:text-[#1C1917] hover:bg-[#F4F1EA] rounded-xl transition-colors whitespace-nowrap"
+            className="px-2.5 py-2 text-xs font-semibold text-[#78716C] hover:text-[#1C1917] hover:bg-[#F4F1EA] transition-colors whitespace-nowrap"
             title="Mở biểu mẫu đầy đủ để chọn ngày"
           >
             Chọn ngày...

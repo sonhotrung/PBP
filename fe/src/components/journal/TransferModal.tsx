@@ -92,7 +92,7 @@ export default function TransferModal({ wallets, onSuccess }: TransferModalProps
   return (
     <form onSubmit={handleSubmit(onSubmit)} className="space-y-4">
       {error && (
-        <div className="p-3 bg-rose-50 text-rose-600 rounded-xl text-xs font-medium border border-rose-100">
+        <div className="p-3 bg-rose-50 text-rose-600 text-xs font-medium border border-rose-100">
           {error}
         </div>
       )}
@@ -106,7 +106,7 @@ export default function TransferModal({ wallets, onSuccess }: TransferModalProps
           type="number"
           step="1000"
           {...register("amount", { valueAsNumber: true })}
-          className="w-full px-4 py-2.5 rounded-xl border border-slate-200 text-slate-900 font-semibold focus:outline-none focus:ring-2 focus:ring-blue-500 text-base"
+          className="w-full px-4 py-2.5 border border-slate-200 text-slate-900 font-semibold focus:outline-none focus:ring-2 focus:ring-blue-500 text-base"
           placeholder="500,000"
         />
         {errors.amount && (
@@ -124,7 +124,7 @@ export default function TransferModal({ wallets, onSuccess }: TransferModalProps
           </label>
           <select
             {...register("fromWalletId")}
-            className="w-full px-3 py-2.5 rounded-xl border border-slate-200 text-slate-900 text-xs focus:outline-none focus:ring-2 focus:ring-blue-500 bg-white font-medium"
+            className="w-full px-3 py-2.5 border border-slate-200 text-slate-900 text-xs focus:outline-none focus:ring-2 focus:ring-blue-500 bg-white font-medium"
           >
             {wallets.map((w) => (
               <option key={w.id} value={w.id}>
@@ -145,7 +145,7 @@ export default function TransferModal({ wallets, onSuccess }: TransferModalProps
           </label>
           <select
             {...register("toWalletId")}
-            className="w-full px-3 py-2.5 rounded-xl border border-slate-200 text-slate-900 text-xs focus:outline-none focus:ring-2 focus:ring-blue-500 bg-white font-medium"
+            className="w-full px-3 py-2.5 border border-slate-200 text-slate-900 text-xs focus:outline-none focus:ring-2 focus:ring-blue-500 bg-white font-medium"
           >
             {wallets.map((w) => (
               <option key={w.id} value={w.id}>
@@ -169,7 +169,7 @@ export default function TransferModal({ wallets, onSuccess }: TransferModalProps
         <input
           type="text"
           {...register("description")}
-          className="w-full px-4 py-2.5 rounded-xl border border-slate-200 text-slate-900 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500"
+          className="w-full px-4 py-2.5 border border-slate-200 text-slate-900 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500"
           placeholder="Rút tiền mặt chi tiêu tiêu dùng..."
         />
       </div>
@@ -182,7 +182,7 @@ export default function TransferModal({ wallets, onSuccess }: TransferModalProps
         <input
           type="date"
           {...register("date")}
-          className="w-full px-4 py-2.5 rounded-xl border border-slate-200 text-slate-900 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500"
+          className="w-full px-4 py-2.5 border border-slate-200 text-slate-900 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500"
         />
       </div>
 

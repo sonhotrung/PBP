@@ -145,12 +145,12 @@ export default function DashboardPage() {
         {/* Thanh chọn tháng & Nút chức năng */}
         <div className="flex flex-wrap items-center gap-2">
           {/* Month Selector Pills */}
-          <div className="flex items-center p-1 bg-white rounded-2xl border border-[#E8E3D9] shadow-2xs">
+          <div className="flex items-center p-1 bg-white border border-[#E8E3D9] shadow-2xs">
             {[10, 11, 12].map((m) => (
               <button
                 key={m}
                 onClick={() => setSelectedMonth(m)}
-                className={`px-3 py-1.5 text-xs font-bold rounded-xl transition-all ${
+                className={`px-3 py-1.5 text-xs font-bold transition-all ${
                   selectedMonth === m
                     ? "bg-[#15803D] text-white shadow-xs"
                     : "text-[#57534E] hover:text-[#1C1917]"
@@ -163,7 +163,7 @@ export default function DashboardPage() {
 
           <button
             onClick={loadData}
-            className="p-2 rounded-xl bg-white border border-[#E8E3D9] text-[#78716C] hover:text-[#1C1917] hover:bg-[#F4F1EA] shadow-2xs transition-colors"
+            className="p-2 bg-white border border-[#E8E3D9] text-[#78716C] hover:text-[#1C1917] hover:bg-[#F4F1EA] shadow-2xs transition-colors"
             title="Làm mới dữ liệu"
           >
             <RefreshCw className="w-4 h-4" />
@@ -171,7 +171,7 @@ export default function DashboardPage() {
 
           <button
             onClick={() => api.exportCSV(selectedMonth, selectedYear)}
-            className="flex items-center gap-1.5 px-3 py-2 rounded-xl bg-white border border-[#E8E3D9] text-[#44403C] hover:bg-[#F4F1EA] hover:text-[#1C1917] text-xs font-bold shadow-2xs transition-colors"
+            className="flex items-center gap-1.5 px-3 py-2 bg-white border border-[#E8E3D9] text-[#44403C] hover:bg-[#F4F1EA] hover:text-[#1C1917] text-xs font-bold shadow-2xs transition-colors"
           >
             <Download className="w-3.5 h-3.5" />
             <span className="hidden sm:inline">Xuất CSV</span>
@@ -179,7 +179,7 @@ export default function DashboardPage() {
 
           <button
             onClick={() => setIsAddModalOpen(true)}
-            className="flex items-center gap-1.5 px-4 py-2 rounded-xl bg-[#15803D] hover:bg-[#166534] text-white text-xs font-bold shadow-xs shadow-emerald-800/15 transition-all"
+            className="flex items-center gap-1.5 px-4 py-2 bg-[#15803D] hover:bg-[#166534] text-white text-xs font-bold shadow-xs shadow-emerald-800/15 transition-all"
           >
             <PlusCircle className="w-4 h-4 text-emerald-200" />
             <span>Ghi thu / chi</span>
@@ -198,7 +198,7 @@ export default function DashboardPage() {
           </p>
         </div>
       ) : error ? (
-        <div className="p-6 bg-rose-50 border border-rose-200 rounded-3xl text-rose-700 text-sm">
+        <div className="p-6 bg-rose-50 border border-rose-200 text-rose-700 text-sm">
           <p className="font-bold mb-1">Không thể kết nối đến máy chủ:</p>
           <p className="text-xs text-rose-600 mb-2">{error}</p>
           <p className="text-xs text-rose-500">
@@ -210,7 +210,7 @@ export default function DashboardPage() {
           {/* Tổng quan tháng 3 thẻ tinh tế */}
           {monthlyStats && (
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
-              <div className="p-4 rounded-2xl bg-white border border-[#E8E3D9] shadow-2xs">
+              <div className="p-4 bg-white border border-[#E8E3D9] shadow-2xs">
                 <span className="text-[11px] font-bold uppercase tracking-wider text-[#78716C]">
                   Tiền vào tháng {selectedMonth}
                 </span>
@@ -219,7 +219,7 @@ export default function DashboardPage() {
                 </div>
               </div>
 
-              <div className="p-4 rounded-2xl bg-white border border-[#E8E3D9] shadow-2xs">
+              <div className="p-4 bg-white border border-[#E8E3D9] shadow-2xs">
                 <span className="text-[11px] font-bold uppercase tracking-wider text-[#78716C]">
                   Tiền ra tháng {selectedMonth}
                 </span>
@@ -228,7 +228,7 @@ export default function DashboardPage() {
                 </div>
               </div>
 
-              <div className="p-4 rounded-2xl bg-white border border-[#E8E3D9] shadow-2xs">
+              <div className="p-4 bg-white border border-[#E8E3D9] shadow-2xs">
                 <span className="text-[11px] font-bold uppercase tracking-wider text-[#78716C]">
                   Còn lại trong tháng
                 </span>
@@ -289,9 +289,9 @@ export default function DashboardPage() {
               />
 
               {/* Cơ cấu chi tiêu theo nhóm */}
-              <div className="bg-white rounded-3xl p-5 border border-[#E8E3D9] shadow-2xs md:col-span-2 lg:col-span-1">
+              <div className="bg-white p-5 border border-[#E8E3D9] shadow-2xs md:col-span-2 lg:col-span-1">
                 <div className="flex items-center gap-2 mb-3">
-                  <span className="w-6 h-6 rounded-lg bg-[#DCFCE7] text-[#15803D] flex items-center justify-center shrink-0">
+                  <span className="w-6 h-6 bg-[#DCFCE7] text-[#15803D] flex items-center justify-center shrink-0">
                     <PieChartIcon className="w-3.5 h-3.5" />
                   </span>
                   <h3 className="text-xs font-bold uppercase tracking-wider text-[#1C1917]">

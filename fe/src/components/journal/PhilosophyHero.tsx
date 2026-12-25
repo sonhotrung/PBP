@@ -170,7 +170,7 @@ export default function PhilosophyHero() {
   const IconComponent = current.icon;
 
   return (
-    <div className="relative overflow-hidden rounded-2xl sm:rounded-3xl border border-[#E8E3D9] shadow-[0_8px_30px_rgba(28,25,23,0.08)] min-h-[300px] sm:min-h-[380px] md:min-h-[430px] flex flex-col justify-between p-4 sm:p-8 md:p-10 transition-all group select-none">
+    <div className="relative overflow-hidden border border-[#E8E3D9] shadow-[0_8px_30px_rgba(28,25,23,0.08)] min-h-[300px] sm:min-h-[380px] md:min-h-[430px] flex flex-col justify-between p-4 sm:p-8 md:p-10 transition-all group select-none">
       {/* 1. LỚP HÌNH ẢNH NỀN TOÀN BỘ HERO (FULL BACKGROUND) */}
       {!imgError ? (
         <img
@@ -202,34 +202,34 @@ export default function PhilosophyHero() {
       {/* HEADER: TAG, THỨ TỰ & NÚT ĐIỀU KHIỂN */}
       <div className="relative z-10 flex flex-wrap items-center justify-between gap-2 sm:gap-3">
         <div className="flex items-center gap-1.5 sm:gap-2.5 flex-wrap">
-          <span className="inline-flex items-center gap-1.5 px-2.5 sm:px-3 py-1 sm:py-1.5 rounded-full bg-black/40 backdrop-blur-md border border-white/25 text-[11px] sm:text-xs font-bold text-white shadow-sm">
+          <span className="inline-flex items-center gap-1.5 px-2.5 sm:px-3 py-1 sm:py-1.5 bg-black/40 backdrop-blur-md border border-white/25 text-[11px] sm:text-xs font-bold text-white shadow-sm">
             <IconComponent className="w-3.5 h-3.5 text-[#4ADE80] shrink-0" />
             <span>{current.tag}</span>
           </span>
-          <span className="text-[11px] sm:text-xs font-bold text-white/90 tracking-wider bg-black/40 backdrop-blur-md border border-white/20 px-2.5 sm:px-3 py-1 rounded-full shadow-sm">
+          <span className="text-[11px] sm:text-xs font-bold text-white/90 tracking-wider bg-black/40 backdrop-blur-md border border-white/20 px-2.5 sm:px-3 py-1 shadow-sm">
             {String(currentIndex + 1).padStart(2, "0")} / {philosophies.length}
           </span>
         </div>
 
         {/* Nút điều khiển lướt triết lý */}
-        <div className="flex items-center gap-1 bg-black/40 backdrop-blur-md border border-white/25 rounded-2xl p-1 shadow-sm shrink-0">
+        <div className="flex items-center gap-1 bg-black/40 backdrop-blur-md border border-white/25 p-1 shadow-sm shrink-0">
           <button
             onClick={() => setIsPlaying(!isPlaying)}
-            className="p-1.5 rounded-xl text-white/80 hover:text-white hover:bg-white/20 transition-all"
+            className="p-1.5 text-white/80 hover:text-white hover:bg-white/20 transition-all"
             title={isPlaying ? "Tạm dừng" : "Tiếp tục chạy tự động"}
           >
             {isPlaying ? <Pause className="w-4 h-4" /> : <Play className="w-4 h-4" />}
           </button>
           <button
             onClick={handlePrev}
-            className="p-1.5 rounded-xl text-white/80 hover:text-white hover:bg-white/20 transition-all"
+            className="p-1.5 text-white/80 hover:text-white hover:bg-white/20 transition-all"
             title="Triết lý trước"
           >
             <ChevronLeft className="w-4 h-4" />
           </button>
           <button
             onClick={handleNext}
-            className="p-1.5 rounded-xl text-white/80 hover:text-white hover:bg-white/20 transition-all"
+            className="p-1.5 text-white/80 hover:text-white hover:bg-white/20 transition-all"
             title="Triết lý tiếp theo"
           >
             <ChevronRight className="w-4 h-4" />
@@ -261,7 +261,7 @@ export default function PhilosophyHero() {
               <button
                 key={item.id}
                 onClick={() => handleSelect(idx)}
-                className={`h-1.5 rounded-full transition-all duration-300 relative overflow-hidden ${
+                className={`h-1.5 transition-all duration-300 relative overflow-hidden ${
                   isActive
                     ? "w-8 sm:w-14 bg-white/30"
                     : "w-2.5 sm:w-3.5 bg-white/30 hover:bg-white/50"
@@ -270,7 +270,7 @@ export default function PhilosophyHero() {
               >
                 {isActive && (
                   <div
-                    className="absolute inset-0 bg-[#4ADE80] rounded-full transition-all duration-100 ease-linear shadow-[0_0_8px_#4ADE80]"
+                    className="absolute inset-0 bg-[#4ADE80] transition-all duration-100 ease-linear shadow-[0_0_8px_#4ADE80]"
                     style={{ width: `${progress}%` }}
                   />
                 )}
@@ -282,7 +282,7 @@ export default function PhilosophyHero() {
         {/* Thông tin phụ trợ */}
         <div className="flex items-center gap-2 text-[11px] font-medium text-white/80">
           {imgError && (
-            <span className="inline-flex items-center gap-1 text-[11px] bg-white/10 backdrop-blur-md px-2.5 py-1 rounded-lg border border-white/15 text-white/90">
+            <span className="inline-flex items-center gap-1 text-[11px] bg-white/10 backdrop-blur-md px-2.5 py-1 border border-white/15 text-white/90">
               <ImageIcon className="w-3 h-3 text-[#4ADE80]" />
               <span>Chưa tìm thấy ảnh: public{current.image}</span>
             </span>

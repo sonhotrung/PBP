@@ -59,7 +59,7 @@ export default function ExpenseByCategoryChart({ data }: ExpenseByCategoryChartP
             <Tooltip
               formatter={(value: unknown) => [formatCurrency(Number(value) || 0), "Số tiền"]}
               contentStyle={{
-                borderRadius: "12px",
+                borderRadius: "0px",
                 border: "1px solid #E8E3D9",
                 fontSize: "12px",
                 boxShadow: "0 4px 12px rgba(28,25,23,0.08)",
@@ -74,11 +74,11 @@ export default function ExpenseByCategoryChart({ data }: ExpenseByCategoryChartP
         {chartData.map((entry, index) => (
           <div
             key={`${entry.name}-${index}`}
-            className="flex items-center justify-between gap-2 text-xs py-1 px-2 rounded-lg hover:bg-[#FAF7F2] transition-colors"
+            className="flex items-center justify-between gap-2 text-xs py-1 px-2 hover:bg-[#FAF7F2] transition-colors"
           >
             <div className="flex items-center gap-2 min-w-0">
               <span
-                className="w-2.5 h-2.5 rounded-sm shrink-0"
+                className="w-2.5 h-2.5 shrink-0"
                 style={{ backgroundColor: entry.color }}
               />
               <span className="text-[#44403C] font-medium truncate">

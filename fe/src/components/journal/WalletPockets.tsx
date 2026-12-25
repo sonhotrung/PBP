@@ -11,12 +11,12 @@ interface WalletPocketsProps {
 
 export default function WalletPockets({ totalBalance }: WalletPocketsProps) {
   return (
-    <div className="bg-white rounded-3xl p-5 border border-[#E8E3D9] shadow-2xs space-y-2.5">
+    <div className="bg-white p-5 border border-[#E8E3D9] shadow-2xs space-y-2.5">
       <div className="flex items-center justify-between gap-2">
         <span className="text-[11px] font-bold uppercase tracking-wider text-[#78716C]">
           Tổng số dư hiện có
         </span>
-        <span className="w-7 h-7 rounded-xl bg-[#DCFCE7] text-[#15803D] flex items-center justify-center shrink-0">
+        <span className="w-7 h-7 bg-[#DCFCE7] text-[#15803D] flex items-center justify-center shrink-0">
           <WalletIcon className="w-4 h-4" />
         </span>
       </div>

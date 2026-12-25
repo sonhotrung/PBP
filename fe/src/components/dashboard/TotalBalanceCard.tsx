@@ -15,7 +15,7 @@ export default function TotalBalanceCard({ totalBalance }: TotalBalanceCardProps
         <span className="text-sm font-medium text-blue-100 flex items-center gap-2">
           <WalletIcon className="w-4 h-4" /> Tổng số dư khả dụng
         </span>
-        <span className="px-2.5 py-1 text-xs font-semibold rounded-full bg-white/15 text-white flex items-center gap-1 backdrop-blur-sm">
+        <span className="px-2.5 py-1 text-xs font-semibold bg-white/15 text-white flex items-center gap-1 backdrop-blur-sm">
           <TrendingUp className="w-3 h-3" /> Tất cả ví
         </span>
       </div>

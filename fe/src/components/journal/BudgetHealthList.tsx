@@ -18,10 +18,10 @@ export default function BudgetHealthList({
   if (!budgets || budgets.length === 0) return null;
 
   return (
-    <div className="bg-white rounded-3xl p-5 border border-[#E8E3D9] shadow-2xs space-y-4">
+    <div className="bg-white p-5 border border-[#E8E3D9] shadow-2xs space-y-4">
       <div className="flex items-center justify-between pb-1">
         <div className="flex items-center gap-2">
-          <span className="w-6 h-6 rounded-lg bg-[#DCFCE7] text-[#15803D] flex items-center justify-center">
+          <span className="w-6 h-6 bg-[#DCFCE7] text-[#15803D] flex items-center justify-center">
             <Target className="w-3.5 h-3.5" />
           </span>
           <h3 className="text-xs font-bold uppercase tracking-wider text-[#1C1917]">
@@ -75,9 +75,9 @@ export default function BudgetHealthList({
               </div>
 
               {/* Thanh tiến độ mảnh tinh tế */}
-              <div className="w-full h-1.5 bg-slate-100 rounded-full overflow-hidden">
+              <div className="w-full h-1.5 bg-slate-100 overflow-hidden">
                 <div
-                  className={`h-full rounded-full transition-all duration-500 ${barColor}`}
+                  className={`h-full transition-all duration-500 ${barColor}`}
                   style={{ width: `${cappedPct}%` }}
                 />
               </div>

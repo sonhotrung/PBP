@@ -105,8 +105,8 @@ export default function DailyTimeline({
 
   if (!transactions || transactions.length === 0) {
     return (
-      <div className="bg-white rounded-3xl p-10 sm:p-12 text-center border border-dashed border-slate-200">
-        <div className="w-12 h-12 rounded-2xl bg-slate-100 flex items-center justify-center text-slate-400 mx-auto mb-3">
+      <div className="bg-white p-10 sm:p-12 text-center border border-dashed border-slate-200">
+        <div className="w-12 h-12 bg-slate-100 flex items-center justify-center text-slate-400 mx-auto mb-3">
           <Calendar className="w-6 h-6" />
         </div>
         <h4 className="text-sm font-semibold text-slate-700">Chưa có khoản thu chi nào</h4>
@@ -161,11 +161,11 @@ export default function DailyTimeline({
               return (
                 <div
                   key={tx.id}
-                  className="group flex items-center justify-between p-3 sm:p-3.5 bg-white hover:bg-[#FAF7F2] rounded-2xl border border-[#EFECE6] hover:border-[#E0D9CD] shadow-2xs transition-all gap-2"
+                  className="group flex items-center justify-between p-3 sm:p-3.5 bg-white hover:bg-[#FAF7F2] border border-[#EFECE6] hover:border-[#E0D9CD] shadow-2xs transition-all gap-2"
                 >
                   <div className="flex items-center gap-2.5 sm:gap-3.5 min-w-0">
                     <div
-                      className="w-9 h-9 sm:w-10 sm:h-10 rounded-xl flex items-center justify-center shrink-0 shadow-2xs"
+                      className="w-9 h-9 sm:w-10 sm:h-10 flex items-center justify-center shrink-0 shadow-2xs"
                       style={{
                         backgroundColor: tx.category?.color ? `${tx.category.color}18` : "#F5F2EB",
                         color: tx.category?.color || "#57534E",
@@ -222,7 +222,7 @@ export default function DailyTimeline({
                     {onDeleteTransaction && (
                       <button
                         onClick={() => onDeleteTransaction(tx.id)}
-                        className="opacity-100 sm:opacity-0 sm:group-hover:opacity-100 p-1.5 text-slate-400 sm:text-slate-300 hover:text-rose-600 hover:bg-rose-50 rounded-lg transition-all"
+                        className="opacity-100 sm:opacity-0 sm:group-hover:opacity-100 p-1.5 text-slate-400 sm:text-slate-300 hover:text-rose-600 hover:bg-rose-50 transition-all"
                         title="Xóa mục này"
                       >
                         <Trash2 className="w-3.5 h-3.5" />

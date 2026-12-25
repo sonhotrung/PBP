@@ -57,12 +57,12 @@ export default function BudgetsPage() {
 
         <div className="flex flex-wrap items-center gap-2">
           {/* Month Selector */}
-          <div className="flex items-center p-1 bg-white rounded-2xl border border-[#E8E3D9] shadow-2xs">
+          <div className="flex items-center p-1 bg-white border border-[#E8E3D9] shadow-2xs">
             {[10, 11, 12].map((m) => (
               <button
                 key={m}
                 onClick={() => setMonth(m)}
-                className={`px-2.5 sm:px-3 py-1.5 text-xs font-bold rounded-xl transition-all ${
+                className={`px-2.5 sm:px-3 py-1.5 text-xs font-bold transition-all ${
                   month === m
                     ? "bg-[#15803D] text-white shadow-xs"
                     : "text-[#78716C] hover:text-[#1C1917]"
@@ -75,7 +75,7 @@ export default function BudgetsPage() {
 
           <button
             onClick={() => setIsModalOpen(true)}
-            className="flex items-center gap-1.5 px-4 py-2 rounded-xl bg-[#15803D] hover:bg-[#166534] text-white text-xs font-bold shadow-xs shadow-emerald-800/15 transition-all"
+            className="flex items-center gap-1.5 px-4 py-2 bg-[#15803D] hover:bg-[#166534] text-white text-xs font-bold shadow-xs shadow-emerald-800/15 transition-all"
           >
             <PlusCircle className="w-4 h-4 text-emerald-200" />
             <span>Đặt hạn mức mới</span>
@@ -105,13 +105,13 @@ export default function BudgetsPage() {
             <Spinner className="w-8 h-8" />
           </div>
         ) : budgets.length === 0 ? (
-          <div className="p-8 sm:p-10 text-center bg-white rounded-3xl border border-slate-200 shadow-2xs">
+          <div className="p-8 sm:p-10 text-center bg-white border border-slate-200 shadow-2xs">
             <p className="text-sm text-slate-500 font-medium">
               Bạn chưa đặt hạn mức nào cho tháng {month}/{year}.
             </p>
             <button
               onClick={() => setIsModalOpen(true)}
-              className="mt-3 px-4 py-2 rounded-xl bg-[#15803D] hover:bg-[#166534] text-white text-xs font-bold transition-colors"
+              className="mt-3 px-4 py-2 bg-[#15803D] hover:bg-[#166534] text-white text-xs font-bold transition-colors"
             >
               Đặt hạn mức đầu tiên
             </button>

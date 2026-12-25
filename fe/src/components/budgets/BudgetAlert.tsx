@@ -21,7 +21,7 @@ export default function BudgetAlert({ budgets }: BudgetAlertProps) {
         return (
           <div
             key={b.budgetId}
-            className={`p-4 rounded-xl border flex items-center justify-between gap-3 text-sm animate-fade-in ${
+            className={`p-4 border flex items-center justify-between gap-3 text-sm animate-fade-in ${
               isExceeded
                 ? "bg-rose-50 border-rose-200 text-rose-800"
                 : "bg-amber-50 border-amber-200 text-amber-800"

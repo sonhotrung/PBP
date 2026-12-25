@@ -53,6 +53,8 @@ export interface MonthlyStats {
   totalIncome: number;
   totalExpense: number;
   netBalance: number;
+  month: number;
+  year: number;
   transactionCount: number;
 }
 
@@ -62,30 +64,36 @@ export interface CategorySpending {
   categoryColor: string;
   categoryIcon: string;
   total: number;
+  count: number;
+  percentage: number;
 }
 
 export interface BudgetStatus {
-  id: string;
+  budgetId: string;
   amount: number;
+  budgetAmount: number;
+  spentAmount: number;
+  remainingAmount: number;
   month: number;
   year: number;
   categoryId: string;
   categoryName: string;
   categoryColor: string;
   categoryIcon: string;
-  spent: number;
-  remaining: number;
   percentage: number;
+  status: "OK" | "WARNING" | "DANGER" | "EXCEEDED";
   isOverBudget: boolean;
 }
 
 export interface SpendingForecast {
-  currentSpending: number;
-  projectedSpending: number;
-  daysInMonth: number;
-  daysPassed: number;
+  currentSpent: number;
+  projectedTotal: number;
+  avgPerDay: number;
+  daysElapsed: number;
+  totalDays: number;
   daysRemaining: number;
-  dailyAverage: number;
+  month: number;
+  year: number;
 }
 
 export interface CreateTransactionData {
@@ -93,7 +101,7 @@ export interface CreateTransactionData {
   type: TransactionType;
   description?: string;
   date?: string | Date;
-  walletId: string;
+  walletId?: string;
   toWalletId?: string;
   categoryId?: string;
 }

@@ -15,7 +15,7 @@ export default function TransactionList({ transactions, onDelete }: TransactionL
   if (!transactions || transactions.length === 0) {
     return (
       <Card className="p-8 text-center border-slate-200">
-        <div className="w-12 h-12 rounded-full bg-slate-100 text-slate-400 flex items-center justify-center mx-auto mb-3">
+        <div className="w-12 h-12 bg-slate-100 text-slate-400 flex items-center justify-center mx-auto mb-3">
           <Receipt className="w-6 h-6" />
         </div>
         <p className="text-sm font-medium text-slate-600">Chưa có giao dịch nào</p>

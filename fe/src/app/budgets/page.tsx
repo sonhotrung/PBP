@@ -17,7 +17,7 @@ export default function BudgetsPage() {
   const [categories, setCategories] = useState<Category[]>([]);
   const [forecast, setForecast] = useState<SpendingForecast | null>(null);
 
-  const [month, setMonth] = useState(11);
+  const [month, setMonth] = useState(12);
   const [year, setYear] = useState(2026);
   const [isModalOpen, setIsModalOpen] = useState(false);
 
@@ -42,27 +42,27 @@ export default function BudgetsPage() {
   }, [month, year]);
 
   return (
-    <div className="max-w-5xl mx-auto space-y-6 pb-16">
+    <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pt-5 sm:pt-7 pb-16 space-y-6">
       {/* Header */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pt-2">
         <div className="space-y-1">
           <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-slate-400">
             <Target className="w-4 h-4 text-slate-500" />
-            <span>Kế hoạch chi tiêu</span>
+            <span>Kiểm soát chi tiêu</span>
           </div>
           <h1 className="text-2xl font-black text-slate-900 tracking-tight">
-            Mục tiêu ngân sách
+            Hạn mức chi tiêu
           </h1>
         </div>
 
-        <div className="flex items-center gap-2">
+        <div className="flex flex-wrap items-center gap-2">
           {/* Month Selector */}
-          <div className="flex items-center p-1 bg-white rounded-2xl border border-[#E8E3D9] shadow-2xs">
+          <div className="flex items-center p-1 bg-white border border-[#E8E3D9] shadow-2xs">
             {[10, 11, 12].map((m) => (
               <button
                 key={m}
                 onClick={() => setMonth(m)}
-                className={`px-3 py-1.5 text-xs font-bold rounded-xl transition-all ${
+                className={`px-2.5 sm:px-3 py-1.5 text-xs font-bold transition-all ${
                   month === m
                     ? "bg-[#15803D] text-white shadow-xs"
                     : "text-[#78716C] hover:text-[#1C1917]"
@@ -75,10 +75,10 @@ export default function BudgetsPage() {
 
           <button
             onClick={() => setIsModalOpen(true)}
-            className="flex items-center gap-1.5 px-4 py-2 rounded-xl bg-[#15803D] hover:bg-[#166534] text-white text-xs font-bold shadow-xs shadow-emerald-800/15 transition-all"
+            className="flex items-center gap-1.5 px-4 py-2 bg-[#15803D] hover:bg-[#166534] text-white text-xs font-bold shadow-xs shadow-emerald-800/15 transition-all"
           >
             <PlusCircle className="w-4 h-4 text-emerald-200" />
-            <span>Thiết lập hạn mức</span>
+            <span>Đặt hạn mức mới</span>
           </button>
         </div>
       </div>
@@ -91,12 +91,12 @@ export default function BudgetsPage() {
 
       {/* Danh sách thẻ ngân sách */}
       <div className="space-y-4">
-        <div className="flex items-center justify-between">
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-1">
           <h3 className="text-sm font-bold text-slate-800 uppercase tracking-wider flex items-center gap-2">
-            <span>Hạn mức danh mục ({budgets.length})</span>
+            <span>Hạn mức theo danh mục ({budgets.length})</span>
           </h3>
           <span className="text-xs text-slate-400 font-medium">
-            Tự động đổi màu khi chạm ngưỡng 70% và 90%
+            Đổi màu cảnh báo khi dùng từ 70% và 90% hạn mức
           </span>
         </div>
 
@@ -105,19 +105,19 @@ export default function BudgetsPage() {
             <Spinner className="w-8 h-8" />
           </div>
         ) : budgets.length === 0 ? (
-          <div className="p-10 text-center bg-white rounded-3xl border border-slate-200 shadow-2xs">
+          <div className="p-8 sm:p-10 text-center bg-white border border-slate-200 shadow-2xs">
             <p className="text-sm text-slate-500 font-medium">
-              Chưa có hạn mức nào cho tháng {month}/{year}.
+              Bạn chưa đặt hạn mức nào cho tháng {month}/{year}.
             </p>
             <button
               onClick={() => setIsModalOpen(true)}
-              className="mt-3 px-4 py-2 rounded-xl bg-slate-900 text-white text-xs font-bold"
+              className="mt-3 px-4 py-2 bg-[#15803D] hover:bg-[#166534] text-white text-xs font-bold transition-colors"
             >
-              Thêm ngân sách đầu tiên
+              Đặt hạn mức đầu tiên
             </button>
           </div>
         ) : (
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4">
             {budgets.map((b) => (
               <BudgetCard key={b.budgetId} budget={b} />
             ))}
@@ -129,7 +129,7 @@ export default function BudgetsPage() {
       <Modal
         isOpen={isModalOpen}
         onClose={() => setIsModalOpen(false)}
-        title="Thiết lập ngân sách danh mục"
+        title="Đặt hạn mức theo danh mục"
       >
         <BudgetForm
           categories={categories}

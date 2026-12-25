@@ -41,7 +41,7 @@ export default function TransactionItem({ transaction, onDelete }: TransactionIt
     <div className="flex items-center justify-between p-4 hover:bg-slate-50/80 transition-colors border-b border-slate-100 last:border-b-0 group">
       <div className="flex items-center gap-3 min-w-0">
         <div
-          className="w-10 h-10 rounded-xl flex items-center justify-center shrink-0 shadow-sm"
+          className="w-10 h-10 flex items-center justify-center shrink-0 shadow-sm"
           style={{
             backgroundColor: transaction.category?.color ? `${transaction.category.color}20` : "#F1F5F9",
             color: transaction.category?.color || "#64748B",
@@ -84,7 +84,7 @@ export default function TransactionItem({ transaction, onDelete }: TransactionIt
         {onDelete && (
           <button
             onClick={() => onDelete(transaction.id)}
-            className="opacity-0 group-hover:opacity-100 p-1.5 text-slate-400 hover:text-rose-600 hover:bg-rose-50 rounded-lg transition-all"
+            className="opacity-0 group-hover:opacity-100 p-1.5 text-slate-400 hover:text-rose-600 hover:bg-rose-50 transition-all"
             title="Xóa giao dịch"
           >
             <Trash2 className="w-4 h-4" />

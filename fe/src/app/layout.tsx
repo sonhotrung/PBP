@@ -5,8 +5,13 @@ import { AuthProvider } from "@/context/AuthContext";
 import AuthGuard from "@/components/auth/AuthGuard";
 
 export const metadata: Metadata = {
-  title: "PBP Journal - Nhật ký Tài chính Cá nhân",
-  description: "Ứng dụng theo dõi dòng tiền & quản lý chi tiêu cá nhân thông minh",
+  title: "PBP Journal - Quản lý Tài chính Cá nhân",
+  description: "Ứng dụng quản lý tiền vào, tiền ra & chi tiêu cá nhân thông minh",
+  icons: {
+    icon: "/logo/favicon.png",
+    shortcut: "/logo/favicon.png",
+    apple: "/logo/favicon.png",
+  },
 };
 
 export default function RootLayout({
@@ -19,12 +24,12 @@ export default function RootLayout({
       <body className="bg-[#FAF7F2] text-[#1C1917] antialiased selection:bg-[#DCFCE7] selection:text-[#14532D]">
         <AuthProvider>
           <AuthGuard>
-            <div className="min-h-screen flex flex-col bg-[#FAF7F2]">
-              {/* Floating Pill Island Navigation */}
+            <div className="min-h-screen flex flex-col bg-[#FAF7F2] overflow-x-clip">
+              {/* Full-Width Horizontal Navbar */}
               <FloatingNavbar />
 
               {/* Main Workspace */}
-              <main className="flex-1 pt-24 pb-16 px-4 sm:px-6 lg:px-8 max-w-6xl mx-auto w-full">
+              <main className="flex-1 w-full">
                 {children}
               </main>
             </div>

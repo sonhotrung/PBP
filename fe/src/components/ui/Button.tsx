@@ -31,7 +31,7 @@ export default function Button({
   return (
     <button
       className={cn(
-        "inline-flex items-center justify-center gap-2 rounded-xl font-semibold transition-all disabled:cursor-not-allowed",
+        "inline-flex items-center justify-center gap-2 font-semibold transition-all disabled:cursor-not-allowed",
         variantClasses[variant],
         sizeClasses[size],
         className

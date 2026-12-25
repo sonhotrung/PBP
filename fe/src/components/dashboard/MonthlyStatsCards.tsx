@@ -17,7 +17,7 @@ export default function MonthlyStatsCards({ stats }: MonthlyStatsCardsProps) {
           <span className="text-xs font-semibold text-slate-500 uppercase tracking-wider">
             Tổng thu nhập
           </span>
-          <div className="w-8 h-8 rounded-lg bg-emerald-50 text-emerald-600 flex items-center justify-center">
+          <div className="w-8 h-8 bg-emerald-50 text-emerald-600 flex items-center justify-center">
             <ArrowDownLeft className="w-4 h-4" />
           </div>
         </div>
@@ -33,7 +33,7 @@ export default function MonthlyStatsCards({ stats }: MonthlyStatsCardsProps) {
           <span className="text-xs font-semibold text-slate-500 uppercase tracking-wider">
             Tổng chi tiêu
           </span>
-          <div className="w-8 h-8 rounded-lg bg-rose-50 text-rose-600 flex items-center justify-center">
+          <div className="w-8 h-8 bg-rose-50 text-rose-600 flex items-center justify-center">
             <ArrowUpRight className="w-4 h-4" />
           </div>
         </div>
@@ -49,7 +49,7 @@ export default function MonthlyStatsCards({ stats }: MonthlyStatsCardsProps) {
           <span className="text-xs font-semibold text-slate-500 uppercase tracking-wider">
             Dư ròng (Thu - Chi)
           </span>
-          <div className="w-8 h-8 rounded-lg bg-blue-50 text-blue-600 flex items-center justify-center">
+          <div className="w-8 h-8 bg-blue-50 text-blue-600 flex items-center justify-center">
             <Scale className="w-4 h-4" />
           </div>
         </div>

@@ -93,7 +93,7 @@ export interface CreateTransactionDTO {
   type: "INCOME" | "EXPENSE" | "TRANSFER";
   description?: string;
   date?: string;
-  walletId: string;
+  walletId?: string;
   categoryId?: string;
   toWalletId?: string;
 }

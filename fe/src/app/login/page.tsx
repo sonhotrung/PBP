@@ -92,7 +92,7 @@ export default function LoginPage() {
           <img
             src="/logo/brand_logo.png"
             alt="PBP Journal"
-            className="h-16 sm:h-20 w-auto mx-auto object-contain mb-3"
+            className="h-20 sm:h-24 w-auto mx-auto object-contain mb-3"
           />
           <p className="text-xs text-[#78716C] mt-1 font-medium">
             Quản lý tiền vào, tiền ra &amp; chi tiêu hằng ngày
